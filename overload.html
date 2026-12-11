@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  overload.html (overload-page-v1): the Overload VFX breakdown, linked from the
+  Projects card on the main page and from the Reel.
+
+  FILES THIS PAGE USES
+    assets/video/reel12.mp4        the breakdown video (the same file the Reel plays)
+    assets/overload/final.mp4      the finished sequence, looping behind the title
+    assets/overload/loop_*.mp4     one silent loop per section
+    assets/overload/poster_*.jpg   their still frames
+    assets/overload/og.jpg         1200 x 630 link preview
+  Every video on this page is silent: no audio track in any file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overload, a VFX breakdown - Dan Oravasaari</title>
+<meta name="description" content="Overload: a floating man kills a hallway's lights and strikes a woman with lightning. A VFX breakdown of a sequence built in ComfyUI from ActionVFX practice plates in about three working days.">
+<meta property="og:title" content="Overload, a VFX breakdown - Dan Oravasaari">
+<meta property="og:description" content="Green-screen plates to a finished lightning sequence, built in ComfyUI with custom nodes in about three working days.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/overload/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://isitdanorai.github.io/overload.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, cinematic: a portfolio piece shown to VFX leads
+   IDEA a film's title sequence and end crawl: footage first, few words over the dark
+   PICTURE every section is its own looping clip as wallpaper, fading to black on the text side
+   COLOUR black ground, near-white ink, the lightning's blue as the one accent
+   TYPE Inter 200 for the title, Inter 600 heads, Inter 300 text, JetBrains Mono for labels (as in the video)
+   LAYOUT laptop: full-bleed bands with copy over the dark side, alternating; phone: clip on top, copy beneath */
+:root{color-scheme:dark;--bg:#050608;--ink:#eef0f5;--soft:#c3c8d3;--quiet:#8b93a5;--blue:#7d92ff;--line:#1b1e26}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:min(100svh,56.25vw + 120px);min-height:560px;overflow:hidden;background:#000}
+.hero video{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.78) 30%,rgba(5,6,8,0) 66%),linear-gradient(0deg,var(--bg) 0%,rgba(5,6,8,0) 22%)}
+.hero .copy{position:absolute;z-index:1;left:max(6vw,20px);bottom:clamp(48px,12vh,140px);max-width:560px}
+.title{font-weight:200;font-size:clamp(52px,9vw,128px);letter-spacing:.2em;line-height:1;margin:18px 0 22px;margin-right:-.2em}
+.hero p{color:var(--soft);font-size:clamp(17px,1.5vw,20px);margin:0 0 28px;max-width:30em}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px;border:1px solid rgba(125,146,255,.55);color:var(--ink);text-decoration:none;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.cta:hover,.cta:focus-visible{background:rgba(125,146,255,.14);outline:none}
+@media(max-width:700px){.hero{height:auto;min-height:0}.hero video{position:relative;aspect-ratio:1.9/1;height:auto}.hero::after{display:none}.hero .copy{position:relative;left:auto;bottom:auto;padding:28px 20px 8px}}
+</style>
+<style>
+.mast{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:20px max(6vw,20px)}
+.mast a{text-decoration:none;color:var(--soft);font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.mast a.name{color:var(--ink);font:600 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+.mast a:hover,.mast a:focus-visible{color:var(--ink)}
+@media(max-width:700px){.mast{position:relative;background:var(--bg);padding:14px 20px}}
+</style>
+<nav class="mast" aria-label="Site">
+  <a class="name" href="/">Dan Oravasaari</a>
+  <a class="back" href="/#nodes">&larr; Back to Projects</a>
+</nav>
+<header class="hero">
+  <video src="assets/overload/final.mp4" poster="assets/overload/poster_final.jpg" autoplay muted loop playsinline preload="auto" aria-label="The final sequence, looping without sound"></video>
+  <div class="copy">
+    <div class="mono">A VFX breakdown</div>
+    <h1 class="title">OVERLOAD</h1>
+    <p>A floating man kills a hallway's lights with the charge in his hands, then strikes a woman with lightning. Built from ActionVFX practice plates by Dan Oravasaari, in ComfyUI, in about three working days.</p>
+    <a class="cta" href="#watch">Watch the breakdown</a>
+  </div>
+</header>
+
+<style>
+.watch{padding:clamp(40px,7vw,96px) max(6vw,20px) clamp(32px,5vw,64px)}
+.watch .frame{max-width:1240px;margin:0 auto;aspect-ratio:2048/1080;background:#000;outline:1px solid var(--line)}
+.watch .frame video{object-fit:contain}
+.watch .meta{max-width:1240px;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--quiet);font-size:14px}
+</style>
+<section class="watch" id="watch">
+  <div class="frame"><video src="assets/video/reel12.mp4" poster="assets/overload/poster_breakdown.jpg" controls playsinline preload="metadata" aria-label="Overload breakdown video"></video></div>
+  <div class="meta"><span>The breakdown, 88 seconds, no sound.</span><span>Every before and after below is frame matched to the final.</span></div>
+</section>
+
+<style>
+.step{position:relative;background:#000;overflow:hidden}
+.step .wall{aspect-ratio:2048/1080;width:100%}
+.step .wall video{height:100%}
+.step::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.95) 0%,rgba(5,6,8,.86) 27%,rgba(5,6,8,0) 62%)}
+.step.r::after{background:linear-gradient(270deg,rgba(5,6,8,.95) 0%,rgba(5,6,8,.86) 27%,rgba(5,6,8,0) 62%)}
+.step .copy{position:absolute;z-index:1;top:50%;transform:translateY(-50%);left:max(6vw,20px);width:min(470px,36vw)}
+.step.r .copy{left:auto;right:max(6vw,20px)}
+.step h2{font-weight:600;font-size:clamp(28px,3.3vw,46px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 14px;text-wrap:balance}
+.step p{color:var(--soft);margin:0 0 18px}
+details{border-top:1px solid #262a35;padding-top:12px}
+summary{cursor:pointer;list-style:none;min-height:32px;display:flex;align-items:center;gap:10px;color:var(--ink);font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--blue);font-size:17px;width:12px}
+details[open] summary::before{content:"\2212"}
+summary:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
+details ul{margin:10px 0 0;padding:0 0 0 18px;color:var(--soft);font-size:15px;line-height:1.55}
+details li{margin:0 0 8px}
+details li::marker{color:var(--blue)}
+.step.plates .copy{width:min(400px,31vw)}
+@media(max-width:1100px){.step .copy{width:min(470px,44vw)}.step.plates .copy{width:min(400px,31vw)}.step p{font-size:16px}}
+@media(max-width:860px){.step.plates .wall{aspect-ratio:1.35/1}.step.plates video{object-position:86% 50%}.step::after{display:none}.step .copy,.step.r .copy,.step.plates .copy{position:relative;top:auto;transform:none;left:auto;right:auto;width:auto;padding:24px max(6vw,20px) 44px}.step{background:var(--bg)}}
+</style>
+<main>
+<section class="step plates">
+  <div class="wall"><video src="assets/overload/loop_plates.mp4" poster="assets/overload/poster_plates.jpg" muted loop playsinline preload="metadata" aria-label="The three source plates"></video></div>
+  <div class="copy">
+    <div class="mono">01 &middot; The plates</div>
+    <h2>Nothing was shot together.</h2>
+    <p>Two actors on green, filmed apart from different cameras, and an empty hallway. No rain, no lightning, no shared light.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>ActionVFX's free practice set: him on green, her on green, the hallway lit and dark, and blue light passes from the hallway's locked camera.</li>
+      <li>Filmed on a RED V-RAPTOR at 4096 x 2160; worked from the 2K ProRes 422 HQ plates in Rec.709.</li>
+      <li>The three close-ups are filmed plates with a practical blue light, not green screen.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wall"><video src="assets/overload/loop_key.mp4" poster="assets/overload/poster_key.jpg" muted loop playsinline preload="metadata" aria-label="Her matte and her key over the hallway, zoomed on her hair"></video></div>
+  <div class="copy">
+    <div class="mono">02 &middot; Key</div>
+    <h2>Every strand kept.</h2>
+    <p>CorridorKey 2.0 pulled both keys, with SAM3 telling it which actor to keep. Hair and fingers hold over the new background.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>CorridorKey 2.0 keyed both plates on the whole frame; a SAM3 first-frame prompt ("man", "woman") told it whom to keep.</li>
+      <li>The keys are straight-alpha linear EXRs. Treated as premultiplied, they put a bright fringe on her hair, so the comp multiplies by alpha itself.</li>
+      <li>Plate Stabilize checked her camera first: under 0.6 px of drift over 9.6 seconds, so no stabilizing or 3D solve was needed.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wall"><video src="assets/overload/loop_camera.mp4" poster="assets/overload/poster_camera.jpg" muted loop playsinline preload="metadata" aria-label="Line segments in the empty hallway converging on the vanishing point"></video></div>
+  <div class="copy">
+    <div class="mono">03 &middot; Camera</div>
+    <h2>Solved from the hallway.</h2>
+    <p>The listed lens was wrong. The empty hall's straight lines gave the real one, so he stands exactly where that lens puts him.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>409 line segments, split into verticals and lines running down the hall, each set fitted to a vanishing point.</li>
+      <li>2974 px focal length at 2048 wide (20.6&deg; vertical field of view), not the listed 41 mm. Tilt 7.7&deg; up, roll 0.7&deg;, turned 2&deg; left, about 4 in off the floor.</li>
+      <li>Check: at 21 ft the solved lens predicts him 850 px tall; his plate measures 853. His plate was filmed from higher, so he hovers at 28 ft and the downward view reads as flight.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step r">
+  <div class="wall"><video src="assets/overload/loop_wide.mp4" poster="assets/overload/poster_wide.jpg" muted loop playsinline preload="metadata" aria-label="Wipe between her green-screen plate and the final wide"></video></div>
+  <div class="copy">
+    <div class="mono">04 &middot; The wide</div>
+    <h2>Rain, then darkness.</h2>
+    <p>LTX-Video rained on the comp without changing the performances. The hall's own lit and dark plates then kill the lights in time with his sparks.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>Shot Comp placed both keys on the solved camera, with a hover wobble from three slow waves at unrelated rates, so it never visibly loops.</li>
+      <li>LTX-Video with the ADD WATER IC-LoRA rained on the comp. Its window is about 161 frames, so the take starts where the action is.</li>
+      <li>Plate Relight divides each of the pack's light plates by the lit plate to get the change at every pixel, then multiplies the rain shot by it, so the rain, the wet floor and the people darken with the walls. The flicker is seeded; the blue follows Bolt's palm crackle frame by frame.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wall"><video src="assets/overload/loop_closeups.mp4" poster="assets/overload/poster_closeups.jpg" muted loop playsinline preload="metadata" aria-label="Wipes between the filmed close-ups and the finals"></video></div>
+  <div class="copy">
+    <div class="mono">05 &middot; Close-ups</div>
+    <h2>Filmed plates, taken dark.</h2>
+    <p>Rain added, crew gear painted out of all 196 frames, and every light in the room handed over to the charge in his hands.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>A crew hand on 77 of his 196 frames, and a gear tip on all of them, were filled from the clean frame whose wall brightness matched best, before the rain pass, so LTX got a clean reference.</li>
+      <li>The same LTX rain edit ran on every close-up and kept the performances.</li>
+      <li>The dark pass is made from the shot itself, with crushed shadows; each actor keeps a little of their own light inside a matte.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wall"><video src="assets/overload/loop_normals.mp4" poster="assets/overload/poster_normals.jpg" muted loop playsinline preload="metadata" aria-label="Wipe across the close-up as filmed, its normals and the final"></video></div>
+  <div class="copy">
+    <div class="mono">06 &middot; Light from his hands</div>
+    <h2>Lit by his own normals.</h2>
+    <p>Sapiens2 tells every pixel which way it faces. His filmed light is fitted and swapped for light from his palm, so skin and cloth keep their texture.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>Sapiens2 Normals (1B) gives the way each pixel faces: x right, y up, z toward the camera.</li>
+      <li>As in my On-Set Composite relight, his filmed light is fitted as second-order spherical harmonics over 8 frames, robust to outliers. It explains 87% of his brightness; dividing it out leaves his own color.</li>
+      <li>A point light then floats just off his palm, in front of him, lighting what faces it with a soft wrap and distance falloff, flickering with the glow. Her close-up gets the same treatment from a light off screen above the camera.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step r">
+  <div class="wall"><video src="assets/overload/loop_tool.mp4" poster="assets/overload/poster_tool.jpg" muted loop playsinline preload="metadata" aria-label="FX Studio scrubbing the wide as the lights die and the sparks build"></video></div>
+  <div class="copy">
+    <div class="mono">07 &middot; Lightning as a tool</div>
+    <h2>Lightning you can direct.</h2>
+    <p>Built into FX Studio, my ComfyUI node: key a hand, track it, and the sparks follow. Surges, fire and floor strikes are keyframes on the timeline.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>FX Studio is a ComfyUI node with its own page: tabs, a timeline, a 3D view of the room, and a one-line explanation under every control.</li>
+      <li>Hands are keyed and tracked (pyramidal Lucas-Kanade, checked forward and back; within about 10 px of hand keys over 160 frames). Sparks fly within a reach that grows with the charge; arcs to other points, surges, fire toward the lens and strikes on wet floors are all keyframes.</li>
+      <li>The room's lights are cut, flicker and fade keys between plates or the shot itself. It draws the lightning as final pixels, or hands it to MiniMax H3 as a guide.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wall"><video src="assets/overload/loop_hit.mp4" poster="assets/overload/poster_hit.jpg" muted loop playsinline preload="metadata" aria-label="Wipe between her filmed hit and the final with arcs grounding to the floor"></video></div>
+  <div class="copy">
+    <div class="mono">08 &middot; The hit</div>
+    <h2>Two charges, one arc.</h2>
+    <p>Charge gathers on her and on the wet floor, reaching out from both until they meet and the arc fires. Each landing flashes on the water and throws sparks.</p>
+    <details><summary>The technical side</summary><ul>
+      <li>Every arc runs between two points: a dim glow builds at both ends, faint streamers grow from each until they touch, then the channel flashes, re-strikes and dies. Points keyed from her matte follow her through the spin; the other ends sit on the floor.</li>
+      <li>Each landing: a floor flash that brightens the floor's own filmed color, so wet glints flare, crackle across the water, and sparks thrown with gravity.</li>
+      <li>The flash reaches her through her normals at about a third of its strength, so she isn't washed flat.</li>
+    </ul></details>
+  </div>
+</section>
+</main>
+
+<style>
+.credits{padding:clamp(64px,10vw,140px) max(6vw,20px) 56px;text-align:center;border-top:1px solid var(--line)}
+.credits .title{font-size:clamp(40px,6vw,84px);margin:0 0 10px}
+.credits .by{color:var(--soft);font-size:20px;margin:0 0 clamp(40px,6vw,72px)}
+.crawl{display:grid;gap:30px;max-width:900px;margin:0 auto}
+.crawl .mono{font-size:12px;margin-bottom:8px}
+.crawl p{margin:0;color:var(--ink);font-size:clamp(16px,1.6vw,19px);text-wrap:balance}
+.more{margin:28px 0 0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:500 12px/1.6 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet)}
+.more a{text-decoration:none}
+.more a:hover,.more a:focus-visible{text-decoration:underline}
+.made{margin:clamp(48px,7vw,80px) 0 0;color:var(--quiet);font:400 12px/1.6 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+</style>
+<footer class="credits">
+  <div class="title">OVERLOAD</div>
+  <p class="by">Dan Oravasaari</p>
+  <div class="crawl">
+    <div><div class="mono">Plates</div><p>ActionVFX practice footage, <a href="https://www.actionvfx.com" target="_blank" rel="noopener noreferrer">actionvfx.com</a></p></div>
+    <div><div class="mono">AI models</div><p>CorridorKey 2.0 &middot; SAM3 &middot; LTX-Video, ADD WATER IC-LoRA &middot; Sapiens2 Normals &middot; MiniMax H3</p></div>
+    <div><div class="mono">My ComfyUI nodes</div><p>On-Set Studio &middot; Plate Take &middot; Plate Stabilize &middot; Shot Comp &middot; Bolt &middot; Plate Relight &middot; FX Studio</p></div>
+    <div><div class="mono">Built with</div><p>Claude, coding partner on the custom nodes</p></div>
+    <div><div class="mono">Edit</div><p>DaVinci Resolve</p></div>
+  </div>
+  <p class="made">Made in ComfyUI in about three working days</p>
+  <p class="more"><a href="/#reel">More VFX in the Reel</a><span aria-hidden="true">&middot;</span><a href="/#nodes">Back to Projects</a></p>
+</footer>
+
+<script>
+var PAGE_VERSION = "overload-page-v1";
+try { console.log("%c" + PAGE_VERSION, "color:#7d92ff;font-weight:bold"); } catch (e) {}
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loops = [...document.querySelectorAll('.step video, .hero video')];
+  if (reduce) {
+    for (const v of loops) { v.removeAttribute('autoplay'); v.pause(); }
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      }
+    }, { threshold: 0.25 });
+    for (const v of loops) io.observe(v);
+  }
+}
+</script>
+</body>
+</html>

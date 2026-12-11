@@ -64,6 +64,12 @@
   method.html        the Method project page, linked from its card. It uses
                      assets/video/method-trailer.mp4 and method-poster.jpg.
 
+  overload.html      the Overload VFX breakdown page, linked from its card in
+                     Projects. It plays assets/video/reel12.mp4 (the same file
+                     the Reel plays) and everything in assets/overload/:
+                     final.mp4, loop_*.mp4, poster_*.jpg, og.jpg, and card.jpg,
+                     the picture on its Projects card (16:9).
+
   root               Dan_Oravasaari_Resume.pdf     linked from Work and Contact
                      favicon.png
                      assets/og.png                 1200 x 630 link preview, the picture
@@ -841,6 +847,33 @@
       </div>
 
 
+      <h3 class="group">Breakdowns</h3>
+      <div class="spot">
+        <div>
+          <!-- ASSET: assets/overload/card.jpg, 16:9, a frame from the finished wide -->
+          <a class="screen" href="overload.html" data-same-tab aria-label="Overload: watch the VFX breakdown">
+            <img src="assets/overload/card.jpg" alt="Overload: a floating man fires lightning down a dark, rain-soaked hallway" loading="lazy">
+          </a>
+          <div class="screen-cap"><span><b>Overload</b> &middot; a VFX breakdown</span><span>Made in about three working days</span></div>
+        </div>
+        <div>
+          <h3>Overload</h3>
+          <p class="kicker">Green-screen plates to a finished lightning sequence. Built in ComfyUI.</p>
+          <p>A floating man kills a hallway's lights with the charge in his hands, then strikes a woman with lightning. None of it was shot together: two actors on green and an empty hallway, from ActionVFX practice plates.</p>
+          <ul>
+            <li>Keyed with CorridorKey 2.0, every strand of hair kept</li>
+            <li>Camera solved from the empty hallway, so both actors sit on the same floor</li>
+            <li>Filmed close-ups taken dark and relit by their own normals</li>
+            <li>Lightning from my own FX Studio node: charge on both ends, timed to the shot</li>
+          </ul>
+          <p class="credit">Custom nodes written with Claude, an AI from Anthropic, as pair programmer.</p>
+          <div class="btn-row">
+            <a class="btn" href="overload.html" data-same-tab>See the breakdown</a>
+            <a class="btn ghost" href="overload.html#watch" data-same-tab>Watch the video</a>
+          </div>
+        </div>
+      </div>
+
       <h3 class="group">Explorations</h3>
       <div class="spot">
         <div>
@@ -975,7 +1008,7 @@
 
 <script>
 (function () {
-  var SITE_VERSION = "portfolio-v38 (Method featured, phone reel controls)";
+  var SITE_VERSION = "portfolio-v39 (Overload in Projects and the VFX reel)";
   try { console.log("%c" + SITE_VERSION, "color:#4C93D6;font-weight:bold"); } catch (e) {}
 
   // ---------- the sections that live on the film ----------
