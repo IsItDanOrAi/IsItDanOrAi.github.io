@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  overload.html (overload-page-v1): the Overload VFX breakdown, linked from the
+  overload.html (overload-page-v3): the Overload VFX breakdown, linked from the
   Projects card on the main page and from the Reel.
 
   FILES THIS PAGE USES
@@ -16,7 +16,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overload, a VFX breakdown - Dan Oravasaari</title>
-<meta name="description" content="Overload: a floating man kills a hallway's lights and strikes a woman with lightning. A VFX breakdown of a sequence built in ComfyUI from ActionVFX practice plates in about three working days.">
+<meta name="description" content="Overload: a floating man drains a hallway's lights into the charge in his hands, then attacks. A VFX breakdown of a sequence built in ComfyUI from ActionVFX practice plates in about three working days.">
 <meta property="og:title" content="Overload, a VFX breakdown - Dan Oravasaari">
 <meta property="og:description" content="Green-screen plates to a finished lightning sequence, built in ComfyUI with custom nodes in about three working days.">
 <meta property="og:image" content="https://isitdanorai.github.io/assets/overload/og.jpg">
@@ -75,7 +75,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
   <div class="copy">
     <div class="mono">A VFX breakdown</div>
     <h1 class="title">OVERLOAD</h1>
-    <p>A floating man kills a hallway's lights with the charge in his hands, then strikes a woman with lightning. Built from ActionVFX practice plates by Dan Oravasaari, in ComfyUI, in about three working days.</p>
+    <p>A floating man drains a hallway's lights into the charge in his hands, then attacks. Built from ActionVFX practice plates by Dan Oravasaari, in ComfyUI, in about three working days.</p>
     <a class="cta" href="#watch">Watch the breakdown</a>
   </div>
 </header>
@@ -162,7 +162,7 @@ details li::marker{color:var(--blue)}
   <div class="copy">
     <div class="mono">04 &middot; The wide</div>
     <h2>Rain, then darkness.</h2>
-    <p>LTX-Video rained on the comp without changing the performances. The hall's own lit and dark plates then kill the lights in time with his sparks.</p>
+    <p>LTX-Video rained on the comp without changing the performances. The hall's own lit and dark plates then take the lights down in time with his sparks.</p>
     <details><summary>The technical side</summary><ul>
       <li>Shot Comp placed both keys on the solved camera, with a hover wobble from three slow waves at unrelated rates, so it never visibly loops.</li>
       <li>LTX-Video with the ADD WATER IC-LoRA rained on the comp. Its window is about 161 frames, so the take starts where the action is.</li>
@@ -200,7 +200,7 @@ details li::marker{color:var(--blue)}
 </section>
 
 <section class="step r">
-  <div class="wall"><video src="assets/overload/loop_tool.mp4" poster="assets/overload/poster_tool.jpg" muted loop playsinline preload="metadata" aria-label="FX Studio scrubbing the wide as the lights die and the sparks build"></video></div>
+  <div class="wall"><video src="assets/overload/loop_tool.mp4" poster="assets/overload/poster_tool.jpg" muted loop playsinline preload="metadata" aria-label="FX Studio scrubbing the wide as the lights fail and the sparks build"></video></div>
   <div class="copy">
     <div class="mono">07 &middot; Lightning as a tool</div>
     <h2>Lightning you can direct.</h2>
@@ -214,9 +214,9 @@ details li::marker{color:var(--blue)}
 </section>
 
 <section class="step">
-  <div class="wall"><video src="assets/overload/loop_hit.mp4" poster="assets/overload/poster_hit.jpg" muted loop playsinline preload="metadata" aria-label="Wipe between her filmed hit and the final with arcs grounding to the floor"></video></div>
+  <div class="wall"><video src="assets/overload/loop_hit.mp4" poster="assets/overload/poster_hit.jpg" muted loop playsinline preload="metadata" aria-label="Wipe between her filmed close-up and the final, with arcs grounding to the floor"></video></div>
   <div class="copy">
-    <div class="mono">08 &middot; The hit</div>
+    <div class="mono">08 &middot; The attack</div>
     <h2>Two charges, one arc.</h2>
     <p>Charge gathers on her and on the wet floor, reaching out from both until they meet and the arc fires. Each landing flashes on the water and throws sparks.</p>
     <details><summary>The technical side</summary><ul>
@@ -255,7 +255,7 @@ details li::marker{color:var(--blue)}
 </footer>
 
 <script>
-var PAGE_VERSION = "overload-page-v1";
+var PAGE_VERSION = "overload-page-v3";
 try { console.log("%c" + PAGE_VERSION, "color:#7d92ff;font-weight:bold"); } catch (e) {}
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
