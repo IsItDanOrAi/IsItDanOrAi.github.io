@@ -33,7 +33,7 @@
 [reel12]
 title: Overload, VFX Breakdown
 name: Overload
-about: A floating man kills a hallway's lights with the charge in his hands, then strikes a woman with lightning. None of it was shot together: two actors on green and an empty hallway, from ActionVFX practice plates.
+about: A floating man drains a hallway's lights into the charge in his hands, then attacks. None of it was shot together: two actors on green and an empty hallway, from ActionVFX practice plates.
 about: The breakdown shows each step against its source: the key, the camera solved from the hallway, the rain and darkness, close-ups relit by their own normals, and lightning from my own FX Studio node, with charge on both ends meeting in an arc. Made in ComfyUI in about three working days. Silent.
 role: Compositing, lighting, FX and custom nodes
 tools: ComfyUI, On-Set Studio, CorridorKey 2.0, SAM3, LTX-Video, Sapiens2, MiniMax H3, DaVinci Resolve
