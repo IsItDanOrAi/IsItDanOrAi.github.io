@@ -102,6 +102,15 @@ tools: ComfyUI, On-Set Studio, CorridorKey 2.0, LTX-Video, Sapiens2, MiniMax H3
 year: 2026
 breakdown: overload.html
 
+[reel22]
+title: One Hand, Five Effects
+name: One Hand
+about: Water, smoke, sand, fire and a ball, each added to one real shot of my own hand, filmed on my phone. The last beat plays four of them side by side, in sync, so you can see the hand and camera hold while only the effect changes.
+role: FX, generation and edit
+tools: On-Set Studio, FX Studio, LTX-2.5
+year: 2026
+breakdown: onset.html
+
 [reel07]
 title: Green Screen Compositing & Lighting Breakdown
 name: Compositing & Lighting
@@ -113,20 +122,22 @@ year: 2026
 breakdown: greenscreen.html
 select: yes
 
-[reel16]
-title: The Presenter, Taken Apart
-name: The Presenter
-about: This man doesn't exist. The shot wipes to a 3D head carrying his captured performance, splits into normals, depth, edges and pose, then the stage, body, clothes and light are built up inside On-Set Studio. From the 2.0 trailer. Silent.
-role: Concept, generation, On-Set Studio
-tools: On-Set Studio, Seedance 2.5, ComfyUI
-year: 2026
-breakdown: onset.html
+== On-Set Studio ==
 
 [reel17]
 title: One Shot, Any Style
 about: One 3D scene, staged once in On-Set Studio, then rendered as live action, anime and stop motion. The man, the walk and the camera stay put while the look changes. Silent.
 role: Staging and generation
 tools: On-Set Studio, MiniMax H3, ComfyUI
+year: 2026
+breakdown: onset.html
+
+[reel16]
+title: The Presenter, Taken Apart
+name: The Presenter
+about: This man doesn't exist. The shot wipes to a 3D head carrying his captured performance, splits into normals, depth, edges and pose, then the stage, body, clothes and light are built up inside On-Set Studio. From the 2.0 trailer. Silent.
+role: Concept, generation, On-Set Studio
+tools: On-Set Studio, Seedance 2.5, ComfyUI
 year: 2026
 breakdown: onset.html
 
@@ -177,15 +188,6 @@ year: 2026
 select: yes
 
 == Experiments ==
-
-[reel22]
-title: One Hand, Five Effects
-name: One Hand
-about: Water, smoke, sand, fire and a ball, each added to one real shot of my own hand, filmed on my phone. The last beat plays four of them side by side, in sync, so you can see the hand and camera hold while only the effect changes.
-role: FX, generation and edit
-tools: On-Set Studio, FX Studio, LTX-2.5
-year: 2026
-breakdown: onset.html
 
 [reel02]
 title: MyPrecious
