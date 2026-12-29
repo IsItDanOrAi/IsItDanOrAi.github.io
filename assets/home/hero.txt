@@ -1,0 +1,46 @@
+# HERO
+# Names the shot that's on screen in the opening video, assets/home/hero.mp4.
+#
+# One line per shot:   start time in seconds | name | page it opens | framing
+#
+# Framing is where a phone looks, because it only sees a slice of a wide shot:
+# 0 is the left edge, 50 the middle, 100 the right edge.
+#
+# A line starting with + is what's on screen at that moment, shown under the menu:
+#   + start time in seconds | a few words. Leave the words empty to hide it.
+# Add | and a number for its own phone framing.
+#
+# To swap in your own cut: export it from DaVinci as hero.mp4 (16:9, no sound needed,
+# 10 to 20 seconds, under about 8 MB), save its first good frame as hero.jpg, put both
+# in assets/home/, and change the times below to match your cuts.
+# The strip of color under the video is hero-strip.jpg. With a new cut, delete that file
+# and the strip will draw itself while the video plays.
+# Lines starting with # are ignored.
+
+0 | One shot, any style | onset.html | 34
++ 0 | The 3D scene, staged in On-Set Studio
++ 0.95 | The same shot as live action
++ 1.9 | The same shot as anime
++ 2.85 | The same shot as stop motion
+
+3.8 | On-Set Studio 2.0 | onset.html | 50
++ 3.8 | The shot
++ 4.1 | The 3D head underneath
++ 5.0 | Every layer that made it | 14
++ 6.5 | The 3D scene, normals, depth
+
+7.45 | Green screen to final | greenscreen.html | 36
++ 7.45 | Tracking points, to find the real camera
++ 8.35 | 3D stand-ins catch the light
++ 9.15 | The rebuilt set goes in behind them
++ 10.35 | Which way every surface faces
++ 10.9 | The finished composite
+
+12.15 | Overload | overload.html | 65
++ 12.15 | As filmed, his normals, the final light | 48
++ 14.2 | The finished shot | 42
+
+15.15 | Duck, Duck | duck.html | 50
++ 15.15 |
+
+17.75 | Ambersons | reel.html#reel-client-work | 74
