@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  overload.html (overload-page-v3): the Overload VFX breakdown, linked from the
+  overload.html (overload-page-v6): the Overload VFX breakdown, linked from the
   Projects card on the main page and from the Reel.
 
   FILES THIS PAGE USES
@@ -45,6 +45,7 @@ a{color:var(--blue);text-underline-offset:3px}
 video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
 
@@ -59,16 +60,19 @@ video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .cta:hover,.cta:focus-visible{background:rgba(125,146,255,.14);outline:none}
 @media(max-width:700px){.hero{height:auto;min-height:0}.hero video{position:relative;aspect-ratio:1.9/1;height:auto}.hero::after{display:none}.hero .copy{position:relative;left:auto;bottom:auto;padding:28px 20px 8px}}
 </style>
-<style>
-.mast{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:20px max(6vw,20px)}
-.mast a{text-decoration:none;color:var(--soft);font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
-.mast a.name{color:var(--ink);font:600 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
-.mast a:hover,.mast a:focus-visible{color:var(--ink)}
-@media(max-width:700px){.mast{position:relative;background:var(--bg);padding:14px 20px}}
-</style>
-<nav class="mast" aria-label="Site">
-  <a class="name" href="/">Dan Oravasaari</a>
-  <a class="back" href="/#nodes">&larr; Back to Projects</a>
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#overload" aria-current="page">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<nav class="trail" aria-label="Breakdowns">
+  <a class="back" href="index.html#overload">Back to home</a>
+  <ul><li><a href="onset.html">On-Set Studio</a></li><li><a href="greenscreen.html">Green screen</a></li><li><a href="overload.html" aria-current="page">Overload</a></li><li><a href="storyboards.html">Storyboards</a></li><li><a href="method.html">Method</a></li><li><a href="duck.html">Duck, Duck</a></li></ul>
 </nav>
 <header class="hero">
   <video src="assets/overload/final.mp4" poster="assets/overload/poster_final.jpg" autoplay muted loop playsinline preload="auto" aria-label="The final sequence, looping without sound"></video>
@@ -251,11 +255,11 @@ details li::marker{color:var(--blue)}
     <div><div class="mono">Edit</div><p>DaVinci Resolve</p></div>
   </div>
   <p class="made">Made in ComfyUI in about three working days</p>
-  <p class="more"><a href="/#reel">More VFX in the Reel</a><span aria-hidden="true">&middot;</span><a href="/#nodes">Back to Projects</a></p>
+  <p class="more"><a href="reel.html#reel-vfx">More VFX on the reel</a><a href="storyboards.html">Next: the storyboards</a><a href="index.html#contact">Contact</a></p>
 </footer>
 
 <script>
-var PAGE_VERSION = "overload-page-v3";
+var PAGE_VERSION = "overload-page-v6";
 try { console.log("%c" + PAGE_VERSION, "color:#7d92ff;font-weight:bold"); } catch (e) {}
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -274,5 +278,6 @@ try { console.log("%c" + PAGE_VERSION, "color:#7d92ff;font-weight:bold"); } catc
   }
 }
 </script>
+<script src="assets/trail.js"></script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reel, Dan Oravasaari</title>
+<meta name="description" content="VFX, trailers, client work and experiments by Dan Oravasaari, with what he did on each clip and the tools he used.">
+<meta property="og:title" content="Reel, Dan Oravasaari">
+<meta property="og:description" content="VFX, trailers, client work and experiments by Dan Oravasaari, with what he did on each clip and the tools he used.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/og.jpg">
+<meta property="og:url" content="https://isitdanorai.github.io/reel.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/site.css">
+<!-- Everything on this page is built from assets/video/reel.txt -->
+<style>
+body{background:#000;color:#fff}
+.reel{display:grid;gap:18px;padding-block:clamp(20px,3vw,40px) var(--band)}
+.reel-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.reel-top h1{font-size:clamp(40px,6vw,88px)}
+.screen{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;background:#000}
+.screen video{width:100%;height:100%;object-fit:contain}
+.screen .slot{aspect-ratio:auto;height:100%}
+/* the clips are cells on a strip of film; it scrolls sideways like any other row */
+.film{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:22px 10px;background:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 30px) 0 6px/100% 9px repeat-x,repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 30px) 0 calc(100% - 6px)/100% 9px repeat-x,#24282a}
+.film li{flex:0 0 min(236px,58vw);scroll-snap-align:start}
+.film button{display:block;width:100%;padding:0;border:0;background:none;color:#fff;text-align:left}
+.film .pic{display:block;aspect-ratio:16/9;background:radial-gradient(circle at center,#c3c8cb,#8f9599);overflow:hidden;outline:3px solid transparent;outline-offset:-3px}
+.film img{width:100%;height:100%;object-fit:cover}
+.film button:hover .pic{outline-color:#fff}
+.film [aria-current] .pic{outline-color:#fff}
+.film button:not([aria-current]) .pic{opacity:.62}
+.film button:hover .pic{opacity:1}
+.film span:last-child{display:block;padding-top:8px;font-size:15px;font-weight:480;line-height:1.25}
+.slate{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px var(--gap);padding-top:14px}
+.slate h2{font-size:clamp(28px,3.2vw,46px)}
+.slate-l{display:grid;gap:14px;justify-items:start;align-content:start}
+.slate dl{display:grid;gap:12px;align-content:start}
+.slate dt{font-weight:550}
+.slate dd{color:var(--dim)}
+.auto{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.auto input{width:20px;height:20px;accent-color:#fff}
+@media(max-width:860px){.slate{grid-template-columns:minmax(0,1fr)}.screen{margin-inline:calc(var(--pad)*-1);width:auto}}
+</style>
+</head>
+<body class="dark">
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#breakdowns">Breakdowns</a></li>
+    <li><a href="reel.html" aria-current="page">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<main class="in reel">
+  <div class="reel-top"><h1>Reel</h1><div class="tabs" id="tabs" role="tablist" aria-label="Kinds of work"></div></div>
+  <div class="screen" id="screen"></div>
+  <ol class="film" id="film" aria-label="Clips"></ol>
+  <div class="slate" id="slate" aria-live="polite"></div>
+  <label class="auto"><input type="checkbox" id="auto" checked> Play the next clip when one ends</label>
+</main>
+<footer class="dark"><div class="in foot">
+  <span>Dan Oravasaari, Sacramento, CA</span>
+  <nav aria-label="Elsewhere"><a href="index.html#contact">Contact</a><a href="Dan_Oravasaari_Resume.pdf">Resume</a><a href="https://github.com/IsItDanOrAi">GitHub</a><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a></nav>
+</div></footer>
+<script src="assets/trail.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* reel page */
+(function () {
+  var el = Site.el, $ = function (id) { return document.getElementById(id); };
+  var reels = [], reel = 0, clip = 0, video = null;
+  Site.text("assets/video/reel.txt").then(function (t) {
+    var cur = null, c = null;
+    Site.lines(t).forEach(function (s) {
+      var m;
+      if ((m = s.match(/^==\s*(.+?)\s*==$/))) { reels.push(cur = { name: m[1], clips: [] }); return; }
+      if ((m = s.match(/^\[(\w+)\]$/)) && cur) { cur.clips.push(c = { id: m[1], about: [] }); return; }
+      if ((m = s.match(/^(\w+):\s*(.*)$/)) && c && m[2]) { if (m[1] === "about") c.about.push(m[2]); else c[m[1]] = m[2]; }
+    });
+    reels.forEach(function (r) { r.clips = r.clips.filter(function (c) { return !c.needs || SHOW_PLACEHOLDERS || c.filled; }); });
+    var sel = [].concat.apply([], reels.map(function (r) { return r.clips.filter(function (c) { return c.select === "yes"; }); }));
+    reels = [{ name: "Selects", clips: sel }].concat(reels).filter(function (r) { return r.clips.length; });
+    reels.forEach(function (r, i) { $("tabs").append(el("button", { type: "button", role: "tab", textContent: r.name, onclick: function () { pick(i, 0, true); location.replace("#" + slug(r)); } })); });
+    var want = location.hash.slice(1).replace(/^reel-/, ""), i = reels.findIndex(function (r) { return slug(r) === want; });
+    var at = null; try { at = Trail.returning && JSON.parse(sessionStorage.getItem("pf-reel")); } catch (e) {}
+    if (at && reels[at[0]] && reels[at[0]].clips[at[1]]) pick(at[0], at[1], false); else pick(Math.max(0, i), 0, false);
+  }).catch(function () { $("screen").append(el("p", { textContent: "The clip list didn't load. Everything is also on YouTube, linked at the bottom of the page." })); });
+  function slug(r) { return r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function thumb(c) {
+    var im = el("img", { alt: "" }), base = "assets/video/" + (c.thumb || c.id.replace("reel", "thumb")).replace(/\.\w+$/, ""), ext = [".jpg", ".png", ".webp"];
+    im.onerror = function () { var e = ext.shift(); if (e) im.src = base + e; else im.remove(); };
+    im.onerror(); return im;
+  }
+  function pick(r, k, play) {
+    var changed = r !== reel || !$("film").children.length; reel = r; clip = k;
+    Array.prototype.forEach.call($("tabs").children, function (b, i) { b.setAttribute("aria-selected", i === r); });
+    if (changed) $("film").replaceChildren.apply($("film"), reels[r].clips.map(function (c, i) {
+      return el("li", {}, [el("button", { type: "button", onclick: function () { pick(reel, i, true); } }, [el("span", { className: "pic" }, [thumb(c)]), el("span", { textContent: c.name || c.title })])]);
+    }));
+    Site.each("button", function (b, i) { if (i === k) { b.setAttribute("aria-current", "true"); var f = $("film"), li = b.parentNode; f.scrollTo({ left: li.offsetLeft - f.offsetLeft - 10, behavior: Site.still ? "auto" : "smooth" }); } else b.removeAttribute("aria-current"); }, $("film"));
+    try { sessionStorage.setItem("pf-reel", JSON.stringify([r, k])); } catch (e) {}
+    var c = reels[r].clips[k]; screen(c, play); slate(c);
+  }
+  function screen(c, play) {
+    if (video) video.pause();
+    var v = video = el("video", { controls: true, playsInline: true, preload: "metadata" }), src = "assets/video/" + c.id + ".mp4", base = "assets/video/" + (c.thumb || c.id.replace("reel", "thumb"));
+    v.setAttribute("aria-label", c.title);
+    v.onended = function () { if ($("auto").checked && clip + 1 < reels[reel].clips.length) pick(reel, clip + 1, true); };
+    /* jpg or png still, whichever exists */
+    var im = new Image(), ext = [".jpg", ".png", ".webp"]; im.onload = function () { v.poster = im.src; }; im.onerror = function () { var e = ext.shift(); if (e) im.src = base + e; }; im.onerror();
+    if (c.needs) {
+      var note = el("div", { className: "slot" }, [el("b", { textContent: c.title }), el("span", { textContent: c.needs }), el("code", { textContent: src })]);
+      $("screen").replaceChildren(note);
+      v.onloadedmetadata = function () { c.needs = ""; if (video === v) { $("screen").replaceChildren(v); if (play) v.play().catch(function () {}); } };
+      v.src = src; return;
+    }
+    v.src = src; $("screen").replaceChildren(v);
+    if (play) v.play().catch(function () {});
+  }
+  function slate(c) {
+    var left = el("div", { className: "slate-l" }, [el("h2", { textContent: c.title })].concat(c.about.map(function (p) { return el("p", { textContent: p }); })));
+    if (c.breakdown) left.append(el("a", { className: "btn full", href: c.breakdown, textContent: "See how it was made" }));
+    var dl = el("dl");
+    [["Role", c.role], ["Tools", c.tools], ["Year", c.year]].forEach(function (p) { if (p[1]) dl.append(el("div", {}, [el("dt", { textContent: p[0] }), el("dd", { textContent: p[1] })])); });
+    $("slate").replaceChildren(left, dl);
+  }
+})();
+</script>
+</body>
+</html>

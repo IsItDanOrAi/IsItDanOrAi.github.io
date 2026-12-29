@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Images, Dan Oravasaari</title>
+<meta name="description" content="Key art, film and TV stills, characters and storyboards by Dan Oravasaari.">
+<meta property="og:title" content="Images, Dan Oravasaari">
+<meta property="og:description" content="Key art, film and TV stills, characters and storyboards by Dan Oravasaari.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/og.jpg">
+<meta property="og:url" content="https://isitdanorai.github.io/images.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/site.css">
+<!-- The pictures come from the category lists in assets/images/ (keyart.txt, stills.txt
+     and so on), the storyboards from assets/images/boards.txt -->
+<style>
+.imgs{padding-block:clamp(20px,3vw,40px) var(--band)}
+.imgs h1{font-size:clamp(40px,6vw,88px)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(18px,2vw,30px)}
+.sheet{columns:4 270px;column-gap:14px}
+.sheet button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;text-align:left;break-inside:avoid}
+.sheet img,.sheet video{width:100%;height:auto}
+.sheet button:hover img{outline:5px solid #fff;outline-offset:-5px}
+.sheet span{display:block;padding:8px 0 4px;font-size:15px;line-height:1.35}
+.scene{margin-top:clamp(36px,4vw,60px)}
+.scene h2{font-size:clamp(24px,2.4vw,36px);margin-bottom:14px}
+.row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 14px}
+.row button{flex:0 0 188px;padding:0;border:0;background:none;text-align:left;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+.row img{width:188px;height:396px;object-fit:cover}
+.row button:hover img{outline:5px solid #fff;outline-offset:-5px}
+.row span{display:block;padding-top:10px;font:15px/1.35 "Courier Prime",monospace}
+</style>
+</head>
+<body class="dark">
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#breakdowns">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html" aria-current="page">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<main class="in imgs">
+  <div class="top"><h1>Images</h1><div class="tabs" id="tabs" role="group" aria-label="Show"></div></div>
+  <div class="sheet" id="sheet"></div>
+  <div id="boards" hidden>
+    <p class="lead">Storyboards for <em>Miracle on Dream Street</em>, a holiday special: about 300 boards in four to five days, to get a script that had fallen behind schedule into production. Here are a few of the scenes. Shot numbers and directions are as written for the crew.</p>
+    <p style="margin-top:12px"><a href="storyboards.html">How the boards were made</a></p>
+  </div>
+</main>
+<footer class="dark"><div class="in foot">
+  <span>Dan Oravasaari, Sacramento, CA</span>
+  <nav aria-label="Elsewhere"><a href="index.html#contact">Contact</a><a href="Dan_Oravasaari_Resume.pdf">Resume</a><a href="https://github.com/IsItDanOrAi">GitHub</a><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a></nav>
+</div></footer>
+<script src="assets/trail.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* images page */
+(function () {
+  var el = Site.el, $ = function (id) { return document.getElementById(id); }, all = [], shown = [];
+  var cats = [["keyart", "Key art and advertising"], ["stills", "Film and TV stills"], ["characters", "Characters"], ["environments", "Environments"], ["animation", "Animation"], ["storyboards", ""]];
+  Promise.all(cats.map(function (c) { return Site.text("assets/images/" + c[0] + ".txt").then(Site.lines).catch(function () { return []; }); })).then(function (lists) {
+    lists.forEach(function (l, i) {
+      l.forEach(function (s) {
+        var p = s.split("|"), f = p[0].trim(), it = all.find(function (x) { return x.file === f; });
+        if (!it) all.push(it = { file: f, text: (p[1] || "").trim(), cats: [] });
+        else if (!it.text) it.text = (p[1] || "").trim();
+        it.cats.push(cats[i][0]);
+      });
+    });
+    var tabs = [["all", "All"]].concat(cats.filter(function (c, i) { return c[1] && lists[i].length; }), [["storyboards", "Storyboards"]]);
+    tabs.forEach(function (t) { $("tabs").append(el("button", { type: "button", textContent: t[1], onclick: function () { location.replace("#" + t[0]); show(t[0]); } })); $("tabs").lastChild.dataset.f = t[0]; });
+    var h = location.hash.slice(1); show(tabs.some(function (t) { return t[0] === h; }) ? h : "all");
+    addEventListener("hashchange", function () { var h = location.hash.slice(1); if (tabs.some(function (t) { return t[0] === h; })) show(h); });
+  });
+  function show(f) {
+    Site.each("button", function (b) { b.setAttribute("aria-pressed", b.dataset.f === f); }, $("tabs"));
+    var b = f === "storyboards"; $("boards").hidden = !b; $("sheet").hidden = b;
+    if (b) return scenes();
+    shown = all.filter(function (x) { return f === "all" || x.cats.indexOf(f) > -1; });
+    $("sheet").replaceChildren.apply($("sheet"), shown.map(function (it, i) {
+      var kids = [media(it)]; if (it.text) kids.push(el("span", { textContent: it.text }));
+      return el("button", { type: "button", onclick: function () { Site.open(shown.map(function (x) { return { src: x.src, text: x.text }; }), i); } }, kids);
+    }));
+  }
+  /* .jpg is tried first, then .webp and .png. Loops keep their .mp4 ending. */
+  function media(it) {
+    var base = "assets/images/" + it.file;
+    if (/\.mp4$/.test(base)) { it.src = base; var v = el("video", { src: base, loop: true, playsInline: true }); Site.loop(v); return v; }
+    var tries = /\.\w+$/.test(base) ? [base] : [base + ".jpg", base + ".webp", base + ".png"], im = el("img", { alt: it.text || "Image by Dan Oravasaari", loading: "lazy" });
+    im.onerror = function () { var u = tries.shift(); if (u) it.src = im.src = u; else im.parentNode.remove(); }; im.onerror(); return im;
+  }
+  var built = false;
+  function scenes() {
+    if (built) return; built = true;
+    Site.boards().then(function (s) {
+      var flat = [].concat.apply([], s.map(function (x) { return x.panels; })), n = 0;
+      s.forEach(function (sc) {
+        $("boards").append(el("section", { className: "scene" }, [el("h2", { textContent: sc.name }), el("div", { className: "row", tabIndex: 0 }, sc.panels.map(function (p) {
+          var i = n++; return el("button", { type: "button", onclick: function () { Site.open(flat, i); } }, [el("img", { src: p.src, alt: p.alt, loading: "lazy", width: 188, height: 396 }), el("span", { textContent: p.text })]);
+        }))]));
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

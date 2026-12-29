@@ -1,2057 +1,303 @@
 <!DOCTYPE html>
 <!--
-  ============================ FILE MANIFEST ============================
-  Drop a file with these exact names into these exact folders and it appears
-  on the page. No code changes needed. Names are case sensitive: cell01.jpg,
-  not Cell01.JPG. Any file that is missing shows a labelled grey box telling
-  you which filename it wanted, so nothing breaks while you fill it in.
+  PORTFOLIO v57.  Home page.
 
-  FORMAT: every name below ends .jpg, but that is only the first thing tried. If the
-  page cannot find it, it tries .webp, then .png, then .jpeg, and uses what exists.
-  So cell01.png and cell01.webp work with no code change. Use webp or jpg for
-  photographs and png for screenshots, graphs and anything with text in it.
-  Video tries .mp4 then .webm.
+  PAGES          index.html (this one), reel.html, images.html,
+                 greenscreen.html, overload.html, storyboards.html, duck.html, method.html
+  SHARED FILES   assets/nav.css (menu, fonts)   assets/site.css (look)   assets/site.js (wipes,
+                 lightbox, placeholders)        assets/breakdown.css (breakdown pages)
 
-  assets/film/       cell01.jpg ... cell06.jpg     the six film cells
-                     Super 8 shape, about 1.36:1. Suggested 520 x 383.
-                     01 Reel  02 Images  03 Workflows  04 Nodes  05 Work  06 Contact
+  TO ADD WORK
+    A video      upload assets/video/reelNN.mp4 and thumbNN.jpg, then add a block to
+                 assets/video/reel.txt. Instructions are at the top of that file.
+    A picture    upload it to assets/images/ and add its name to a category list there
+                 (keyart.txt, stills.txt, characters.txt, environments.txt, storyboards.txt,
+                 animation.txt).
 
-  assets/plates/     reel01.jpg ... reel06.jpg     the preview beside the film
-                     16:9. Suggested 960 x 540. Same order as above.
-
-  assets/images/     the contact sheet in Images. ANY filename, ANY number of
-                     images. Mixed shapes are fine: every tile takes its image's
-                     real shape, and very wide images span two columns.
-
-                     WHICH images appear, and under which filter, is set by one
-                     plain text file per category, in the same folder:
-                        keyart.txt        Key Art & Advertising
-                        stills.txt        Film & TV Stills
-                        characters.txt    Characters
-                        environments.txt  Environments
-                        storyboards.txt   Storyboards
-                        animation.txt     Animation
-                     One file per line. Extension optional for pictures (image11
-                     and image11.png both work). Short loops work too: write the
-                     extension (loop01.mp4, loop01.gif). Caption after a |
-                         image11.png | Your caption here
-                     Lines starting with # are notes and are ignored.
-                     STORYBOARDS also has its own view: boards.txt lists the
-                     sequences, and the panels live in assets/images/ too.
-                     Picking Storyboards shows those sequences in place of the
-                     grid. Instructions are at the top of boards.txt.
-                     A file listed in two lists shows once, under both filters.
-                     A file in no list does not show at all.
-                     A category with an empty list has its filter button hidden.
-                     Order on the page follows the list above, then the order
-                     inside each file.
-
-  assets/video/      reel.txt          THE REEL. One block per video, in the order
-                                       they appear. Title, note, tools and filter
-                                       tags for every video live here. Full
-                                       instructions are at the top of that file.
-                     reel01.mp4 ...    the videos, as many as you like
-                     thumb01.jpg ...   the reel thumbnails, 16:9. reel01 uses
-                                       thumb01 automatically. Each thumb also
-                                       doubles as its video's still frame.
-                     onset.mp4         the On-Set Studio screen recording
-                     onset-poster.jpg  its still frame
-
-  assets/work/       flow01.jpg ... flow03.jpg     the Workflows cards, 16:9
-                     node01.jpg                    the ExLoadout card, 16:9
-                     method01.jpg                  the Method picture (the wordmark), 16:9
-
-  method.html        the Method project page, linked from its card. It uses
-                     assets/video/method-trailer.mp4 and method-poster.jpg.
-
-  overload.html      the Overload VFX breakdown page, linked from its card in
-                     Projects. It plays assets/video/reel12.mp4 (the same file
-                     the Reel plays) and everything in assets/overload/:
-                     final.mp4, loop_*.mp4, poster_*.jpg, og.jpg, and card.jpg,
-                     the picture on its Projects card (16:9).
-
-  root               Dan_Oravasaari_Resume.pdf     linked from Work and Contact
-                     favicon.png
-                     assets/og.png                 1200 x 630 link preview, the picture
-                                                   LinkedIn, Slack and email show
-                                                   when someone pastes the link
-  =======================================================================
+  PLACEHOLDERS   Every gray countdown frame with a note on it names the file it is waiting for.
+                 Upload that file and it appears. To hide the unfilled ones, change
+                 SHOW_PLACEHOLDERS to false at the top of assets/site.js.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dan Oravasaari - Generative AI Artist</title>
-<meta name="description" content="Generative AI artist. Storyboards, on-screen assets, and shots for film and TV. Creator of On-Set Studio, a virtual soundstage for ComfyUI.">
-<meta property="og:title" content="Dan Oravasaari - Generative AI Artist">
-<meta property="og:description" content="Storyboards, on-screen assets, and shots for film and TV.">
-<meta property="og:image" content="https://isitdanorai.github.io/assets/og.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dan Oravasaari, creative technologist and generative AI artist</title>
+<meta name="claude:search" content="Portfolio home page of Dan Oravasaari, creative technologist and generative AI artist. A silent cut of film shots over his name, then a green screen shot that comes apart into its layers, followed by a relighting demo, a pile of storyboards with one scene laid out on top, tools he built, work history and contact.">
+<meta name="description" content="Dan Oravasaari storyboards, composites, relights and finishes shots with AI, and builds the tools when they don't exist. Available for work, Sacramento or remote.">
+<meta property="og:title" content="Dan Oravasaari, creative technologist and generative AI artist">
+<meta property="og:description" content="Storyboards, compositing, relighting and custom tools for AI film work, each one taken apart to show how it was made.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://isitdanorai.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --ink:#111214;
-    --ink-2:#17181B;
-    --stock:#E8E6E1;
-    --stock-2:#C9C6BE;
-    --graphite:#8E9096;
-    --pencil:#4C93D6;
-    --seam:rgba(232,230,225,0.14);
-    --ease:cubic-bezier(.22,.85,.25,1);
-    --speed:520ms;
-    --pad:clamp(1rem,3vw,2.25rem);
-
-    /* the projector.
-       Super 8 frames are close to 1.36:1, so the cell is wider than it is tall and
-       reads as small-gauge film rather than a modern widescreen strip. Exactly three
-       cells are visible: the one in the gate, one above, one below. */
-    --proj-h:clamp(208px,29vh,306px);          /* about two thirds of the old band */
-    --gap:6px;
-    /* two cells of height fit the window, so the gate holds one whole frame and the
-       cells above and below are cropped in half by the edge of the projector */
-    --cell-h:calc((var(--proj-h) - (var(--gap) * 4)) / 2);
-    --cell-w:calc(var(--cell-h) * 1.36);
-    --perf-w:15px;
-    --strip-w:calc(var(--cell-w) + (var(--perf-w) * 2) + 18px);
-  }
-  *{box-sizing:border-box}
-  /* Reserve the scrollbar's width at all times. Panels differ in height, so without
-     this the bar appears on a tall section and vanishes on a short one, the viewport
-     changes width by about 15px, and every element on the page steps sideways. That
-     is what looked like the film jumping between certain cells. */
-  html{
-    scroll-behavior:smooth;
-    overflow-y:scroll;          /* the floor: always leave room for the bar */
-    scrollbar-gutter:stable;    /* the modern way to say the same thing */
-  }
-  body{
-    margin:0;background:var(--ink);color:var(--stock);
-    font-family:"Source Serif 4",Georgia,serif;line-height:1.6;-webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,h4,button,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
-  a{color:var(--pencil);text-underline-offset:3px}
-  :focus-visible{outline:2px solid var(--pencil);outline-offset:3px}
-  img,video{display:block;max-width:100%}
-  .wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
-
-  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1rem 0 0.9rem}
-  .masthead .name{font-family:Archivo,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;color:var(--stock);text-decoration:none}
-  .slate{display:flex;gap:1.1rem;flex-wrap:wrap;font-family:Archivo,sans-serif;font-size:0.82rem;color:var(--graphite)}
-  .slate .live{color:var(--stock)}
-  .sound{
-    background:transparent;border:0;padding:0;cursor:pointer;
-    font-family:Archivo,sans-serif;font-size:0.82rem;color:var(--graphite);
-    display:inline-flex;align-items:center;gap:0.45rem;
-  }
-  .sound:hover{color:var(--stock-2)}
-  .sound .glyph{
-    width:9px;height:9px;border-radius:50%;background:transparent;
-    box-shadow:inset 0 0 0 1px currentColor;
-  }
-  .sound[aria-pressed="true"] .glyph{background:currentColor}
-
-  /* ===== UNDER CONSTRUCTION strip. Delete this rule and the matching block at the
-     top of <body> when the site is finished. ===== */
-  .construction{
-    display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;
-    padding:0.5rem var(--pad);text-align:center;
-    font-family:Archivo,sans-serif;font-size:0.78rem;letter-spacing:0.08em;
-    color:var(--stock-2);background:#1A1B1E;border-bottom:1px solid var(--seam);
-    background-image:repeating-linear-gradient(135deg,
-      rgba(232,200,90,.07) 0 12px, transparent 12px 24px);
-  }
-  .construction b{color:#E8C85A;font-weight:600;text-transform:uppercase;letter-spacing:0.18em}
-
-  .slate .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pencil);margin-right:0.45rem;vertical-align:1px}
-
-  /* ============ THE PROJECTOR ============ */
-  .projector{
-    display:grid;
-    grid-template-columns:auto var(--strip-w) minmax(0,1fr);
-    gap:clamp(1.25rem,3vw,2.5rem);
-    height:var(--proj-h);margin-top:0.5rem;align-items:center;
-  }
-  /* the right side is deliberately the quieter half: a modest plate and the title */
-  .readout{display:grid;grid-template-columns:auto minmax(0,1fr);
-    gap:clamp(1rem,2.2vw,2rem);align-items:center;height:var(--proj-h)}
-  /* The section's only title. Set in the light serif and kept grey, like a title
-     card, so it reads apart from the bold page content below it. */
-  .readout .caption h1{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:300;
-    font-size:clamp(2rem,3.8vw,3.3rem);letter-spacing:-0.015em;line-height:1.02;color:var(--stock-2)}
-  .readout .caption p{margin:0.6rem 0 0;font-family:Archivo,sans-serif;font-size:0.92rem;
-    color:var(--graphite);max-width:44ch;line-height:1.5}
-  .readout .caption .roll{display:block;margin-bottom:0.5rem;font-family:Archivo,sans-serif;
-    font-size:0.72rem;letter-spacing:0.16em;color:var(--graphite)}
-
-  /* the instruction printed on the housing, the way a spec is stamped on a case */
-  .housing{
-    align-self:stretch;display:flex;align-items:center;justify-content:center;
-    padding-right:0.35rem;
-  }
-  .housing span{
-    writing-mode:vertical-rl;transform:rotate(180deg);
-    font-family:Archivo,sans-serif;font-size:0.66rem;font-weight:600;
-    letter-spacing:0.32em;text-transform:uppercase;
-    color:rgba(232,230,225,.34);
-    display:flex;align-items:center;gap:0.9rem;
-    user-select:none;
-  }
-  .housing b{font-weight:600;color:rgba(232,230,225,.5)}
-
-  /* ---- the film ---- */
-  .film{position:relative;overflow:hidden;background:#0C0D0F;height:var(--proj-h);
-    cursor:grab;touch-action:pan-y}
-  .film:active{cursor:grabbing}
-  .lamp{
-    position:absolute;left:50%;top:50%;width:320%;height:calc(var(--cell-h) * 2.6);
-    transform:translate(-50%,-50%);pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse at center,
-      rgba(255,241,214,.62) 0%,rgba(240,215,175,.34) 38%,rgba(190,170,140,.12) 60%,rgba(0,0,0,0) 78%);
-    animation:flicker 2.9s steps(1,end) infinite;
-  }
-  /* spill: light from the gate bleeding onto the half cells above and below */
-  .spill{
-    position:absolute;left:50%;top:50%;
-    width:calc(var(--cell-w) + 10px);height:calc(var(--cell-h) * 2.9);
-    transform:translate(-50%,-50%);pointer-events:none;z-index:4;
-    mix-blend-mode:screen;
-    background:radial-gradient(ellipse at center,
-      rgba(255,243,220,.40) 0%,rgba(255,236,200,.22) 32%,rgba(255,230,190,.08) 54%,rgba(0,0,0,0) 76%);
-    animation:flicker 2.9s steps(1,end) infinite;
-  }
-  @keyframes flicker{
-    0%,100%{opacity:1}
-    7%{opacity:.93} 9%{opacity:1} 23%{opacity:.88} 25%{opacity:1}
-    41%{opacity:.96} 43%{opacity:1} 62%{opacity:.9}  64%{opacity:1}
-    77%{opacity:.95} 79%{opacity:1} 91%{opacity:.92} 93%{opacity:1}
-  }
-
-  .track{
-    position:absolute;left:0;top:0;width:100%;
-    display:flex;flex-direction:column;z-index:1;will-change:transform;
-    background:#1B1C1F;                                   /* the film base */
-    padding-inline:calc(var(--perf-w) + 9px);
-    transition:transform var(--speed) var(--ease);
-  }
-  /* The holes are holes. They sit in their own layer above the lamp and the spill,
-     painted pure black, so light can wash the stock around them but never the hole
-     itself. The stock between holes stays part of the film and lights normally. */
-  .perfs{
-    position:absolute;top:0;bottom:0;width:var(--perf-w);z-index:5;pointer-events:none;
-    background-image:repeating-linear-gradient(180deg,
-      transparent 0 9px, #000 9px 20px, transparent 20px 30px);
-    background-size:var(--perf-w) 30px;background-repeat:repeat-y;
-  }
-  .perfs.left{left:3px}
-  .perfs.right{right:3px}
-  .track.jump{transition:none}
-
-  .frame{
-    position:relative;flex:0 0 var(--cell-h);margin:var(--gap) auto;
-    width:var(--cell-w);
-    border:0;padding:0;background:#0F1012;cursor:pointer;color:inherit;text-align:left;overflow:hidden;
-  }
-  .frame .art{
-    position:absolute;inset:0;background-size:cover;background-position:center;
-    /* unlit stock: dim, slightly warm, low contrast */
-    /* One exposure for the whole reel. Nothing about a cell changes when it is
-       selected, so the light cannot travel with the film. Brightness in the gate
-       comes from the lamp and the spill; darkness elsewhere comes from the falloff. */
-    filter:sepia(.14) saturate(1) brightness(.96) contrast(1.05);
-  }
-
-  /* grain and halation, so the cells read as film rather than screenshots */
-  .frame::after{
-    content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.2;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.5'/></svg>");
-  }
-  .frame .no{
-    position:absolute;top:5px;left:7px;font-family:Archivo,sans-serif;font-size:0.65rem;
-    letter-spacing:0.14em;color:rgba(232,230,225,.62);z-index:2;
-    text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.85);
-  }
-  /* The type reads because the frame dims slightly behind it, not because every
-     letter is outlined. A soft radial scrim gives local contrast with no visible edge. */
-  .frame .tag{
-    position:absolute;inset:0;margin:0;z-index:2;
-    display:grid;place-items:center;text-align:center;padding:0 6px;
-    font-family:Archivo,sans-serif;font-weight:600;
-    font-size:clamp(0.9rem,1.05vw,1.08rem);
-    letter-spacing:0.14em;text-transform:uppercase;line-height:1.1;
-    color:#F4F2ED;
-    text-shadow:0 1px 14px rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.45);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    background:radial-gradient(ellipse 78% 52% at center,
-      rgba(6,7,9,.62) 0%,rgba(6,7,9,.34) 46%,rgba(6,7,9,0) 78%);
-  }
-
-  /* light falls off above and below the gate */
-  .falloff{
-    position:absolute;inset:0;z-index:2;pointer-events:none;
-    background:linear-gradient(180deg,
-      rgba(9,10,12,.93) 0%,rgba(9,10,12,.72) 18%,rgba(9,10,12,.34) 33%,
-      rgba(9,10,12,0) 50%,
-      rgba(9,10,12,.34) 67%,rgba(9,10,12,.72) 82%,rgba(9,10,12,.93) 100%);
-  }
-  /* the gate: a machined aperture the film runs behind */
-  .gatemark{
-    position:absolute;left:50%;top:50%;z-index:6;pointer-events:none;
-    width:calc(var(--cell-w) + 26px);height:calc(var(--cell-h) + 22px);
-    transform:translate(-50%,-50%);
-    border:9px solid #26282C;
-    box-shadow:0 0 0 1px rgba(0,0,0,.9),
-               inset 0 0 0 1px rgba(255,246,226,.6),
-               inset 0 0 14px rgba(255,238,205,.16),
-               0 10px 26px rgba(0,0,0,.55);
-  }
-  /* the two claw marks that register the frame */
-  .gatemark::before,.gatemark::after{
-    content:"";position:absolute;left:-7px;width:5px;height:12px;background:#3A3D42;
-  }
-  .gatemark::before{top:12%}
-  .gatemark::after{bottom:12%}
-
-  /* ---- the cell: what the gate is projecting ---- */
-  .cell{position:relative;overflow:hidden;background:#0B0C0E;border:1px solid var(--seam);
-    height:var(--proj-h);aspect-ratio:16/9;width:auto;max-width:100%}
-  .cell .plate{position:absolute;inset:0;background-size:cover;background-position:center;
-    filter:sepia(.1) saturate(1.02) contrast(1.05);
-    opacity:0;transition:opacity 420ms var(--ease)}
-  .cell .plate[data-on]{opacity:1}
-  .cell .ph{position:absolute;inset:0;display:grid;place-items:center;color:#6b7078;
-    font-family:Archivo,sans-serif;font-size:0.85rem;text-align:center;padding:1rem}
-  .cell::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 100%),
-      linear-gradient(to top,rgba(10,11,13,.9) 0%,rgba(10,11,13,0) 52%);
-  }
-  .cell .ph{font-size:0.78rem}
-
-  /* ============ CONTENT (unchanged) ============ */
-  .stage{padding:clamp(1.75rem,4vw,2.75rem) 0 3rem;min-height:62vh}
-  .panel{display:none}
-  .panel[data-active]{display:block;animation:rise 420ms var(--ease)}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-  .head{display:flex;justify-content:flex-end;align-items:flex-end;gap:1rem;flex-wrap:wrap;
-    padding-bottom:0.7rem;margin-bottom:1.5rem;border-bottom:1px solid var(--seam)}
-  .head .meta{display:flex;gap:0.4rem 1.2rem;flex-wrap:wrap;justify-content:flex-end}
-  .head .meta br{display:none}
-  /* the section name stays in the page for screen readers and search, not on screen */
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .head h2{margin:0;font-size:clamp(1.5rem,2.4vw,2.3rem);letter-spacing:-0.02em;font-weight:700}
-  .head p{margin:0.2rem 0 0;color:var(--graphite);max-width:60ch}
-  .meta{font-family:Archivo,sans-serif;font-size:0.82rem;color:var(--graphite);text-align:right}
-
-  .filters{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.25rem}
-  .filters button{font-family:Archivo,sans-serif;font-size:0.82rem;font-weight:500;background:transparent;
-    color:var(--stock-2);border:1px solid var(--seam);padding:0.38rem 0.75rem;cursor:pointer}
-  .filters button[aria-pressed="true"]{background:var(--stock);color:var(--ink);border-color:var(--stock)}
-  .filters button:hover{border-color:var(--stock-2)}
-
-  .missing{
-    position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0.4rem;
-    background:#191B1F;color:#71757C;font-family:Archivo,sans-serif;font-size:0.72rem;
-    letter-spacing:0.04em;z-index:1;
-  }
-  .frame .missing{font-size:0.62rem}
-
-  .sheet[hidden]{display:none}
-  .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:10px;gap:3px}
-  .cell-img,.sheet .cell{position:relative;background:#1b1e23;overflow:hidden;cursor:zoom-in;border:0;padding:0;text-align:left;color:inherit}
-  .sheet .cell{border:0}
-  .sheet .cell img{width:100%;height:100%;object-fit:contain}
-  /* The tiles share the class name "cell" with the projector preview, which has a
-     fixed height and a 16:9 shape. Undo both here so a tile takes the height the
-     script gives it from the image's real shape. Nothing in the sheet is cropped. */
-  .sheet .cell{height:auto;aspect-ratio:auto;max-width:none;width:auto;background:#0b0c0e}
-  .sheet .cell .ph{position:absolute;inset:0;display:grid;place-items:center;color:#6b7078;font-family:Archivo,sans-serif;font-size:0.75rem;text-align:center;padding:0.5rem}
-  .sheet .cell .cap{position:absolute;left:0;right:0;bottom:0;padding:0.55rem 0.7rem;
-    background:linear-gradient(to top,rgba(10,11,13,.85),rgba(10,11,13,0));
-    font-family:Archivo,sans-serif;font-size:0.78rem;color:var(--stock-2);opacity:0;transition:opacity 200ms}
-  .sheet .cell:hover .cap,.sheet .cell:focus-visible .cap{opacity:1}
-  .sheet .cell::after{content:none}
-  .cell[hidden]{display:none}
-  .r-16{grid-row-end:span 15}
-  .r-4{grid-row-end:span 20}
-  .r-1{grid-row-end:span 26}
-  .r-9{grid-row-end:span 46}
-  .r-2{grid-row-end:span 12;grid-column:span 2}
-
-  .screen{position:relative;overflow:hidden;background:#0b0c0e;aspect-ratio:16/9;display:grid;place-items:center;color:#6b7078;
-    font-family:Archivo,sans-serif;font-size:0.85rem;border:1px solid var(--seam)}
-  /* The player is pinned to the 16:9 box, never sized by the clip. A clip of any
-     shape (vertical, square, scope) is fitted whole and the rest is padded in black,
-     like a film print on a wider screen. Nothing is ever cropped. */
-  .screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .screen video{object-fit:contain;background:#000}
-  .screen-cap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-    padding:0.7rem 0.1rem 1.4rem;font-family:Archivo,sans-serif;font-size:0.85rem;color:var(--graphite)}
-  .screen-cap b{color:var(--stock);font-weight:600}
-  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:3px}
-  .thumb{position:relative;aspect-ratio:16/9;background:#1b1e23;border:0;padding:0;cursor:pointer;color:inherit;text-align:left}
-  .thumb img,.card .plate img{width:100%;height:100%;object-fit:cover;display:block}
-  .sheet .cell img{display:block}
-  .sheet .cell video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-  /* a small play mark tells a moving tile from a still one */
-  .sheet .cell.is-video::before{content:"";position:absolute;top:0.55rem;right:0.6rem;z-index:2;
-    border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent rgba(236,234,229,.85)}
-  .filters button[hidden]{display:none}
-
-  /* ============ STORYBOARDS ============
-     Each sequence sits on a strip of board paper, panels in shot order with the
-     shot number and the direction under each, the way the sheet was handed to crew. */
-  .boards[hidden]{display:none}
-  .boards-intro{margin:0 0 1.6rem;max-width:66ch;color:var(--stock-2);line-height:1.65}
-  .seq{margin:0 0 1.9rem}
-  .seq-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 0.55rem}
-  .seq-head h3{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.25rem;color:var(--stock)}
-  .seq-head span{font-family:Archivo,sans-serif;font-size:0.8rem;color:var(--graphite);font-variant-numeric:tabular-nums}
-  .seq-row{overflow-x:auto;background:#E6E2D8;scrollbar-width:thin;scrollbar-color:#b9b3a5 transparent}
-  .seq-panels{list-style:none;margin:0;padding:14px;display:flex;gap:14px;width:max-content;min-width:100%}
-  .board{display:block;width:132px;border:0;padding:0;background:none;cursor:pointer;text-align:left;color:#1C1C1E}
-  .board .pic{position:relative;display:block;width:132px;aspect-ratio:188/396;background:#cfcabd;overflow:hidden}
-  .board img{display:block;width:100%;height:100%;object-fit:cover}
-  /* the shot text was crew paperwork, so it is set the way a script is: in a screenplay typewriter face */
-  .board .code{display:block;margin-top:8px;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:0.76rem}
-  .board .dir{display:block;margin-top:2px;font-family:"Courier Prime","Courier New",monospace;font-size:0.76rem;line-height:1.36;color:#2F2E2B}
-  .board:hover .pic,.board:focus-visible .pic{outline:2px solid #1C1C1E;outline-offset:2px}
-  .board:focus-visible{outline:none}
-
-  /* ============ THE REEL PLAYER ============
-     Reels are strips of camera tape, the way a camera assistant labels a can.
-     Clips sit on a strip of film under the player. The slate carries the words. */
-  .tapes{display:flex;flex-wrap:wrap;gap:0.55rem 0.7rem;margin:0 0 1.1rem}
-  .tape{
-    --tape:#E6DFCB;
-    position:relative;border:0;cursor:pointer;
-    padding:0.5rem 1.15rem 0.48rem;
-    background:var(--tape);color:#1C1C1E;
-    font-family:Archivo,sans-serif;font-weight:600;font-size:0.9rem;letter-spacing:0.005em;
-    display:inline-flex;align-items:baseline;gap:0.55rem;
-    /* torn ends, the way tape tears off the roll */
-    clip-path:polygon(0 6%,3% 0,97% 4%,100% 0,98.5% 22%,100% 46%,98% 70%,100% 100%,
-                      96% 96%,4% 100%,0 95%,1.6% 74%,0 50%,2% 27%);
-    opacity:0.5;transition:opacity .18s ease;
-  }
-  .tape .n{font-weight:500;font-size:0.78rem;color:#5C5A55;font-variant-numeric:tabular-nums}
-  /* a circled take: pencil ring drawn round the word, a little off true like a hand did it */
-  .circled{position:relative;display:inline-block}
-  .circled::after{content:"";position:absolute;inset:-0.28em -0.5em -0.22em -0.45em;
-    border:1.5px solid var(--pencil);border-radius:50%;transform:rotate(-4deg);pointer-events:none}
-  .frame-btn .edge .circled{color:var(--stock-2)}
-  .frame-btn .edge .circled::after{inset:-0.25em -0.45em;border-width:1.2px}
-  .tape:hover{opacity:0.8}
-  .tape[aria-selected="true"]{opacity:1}
-  .tape:focus-visible{outline:2px solid var(--pencil);outline-offset:4px}
-
-  #screen-reel .endcard{
-    position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:1.1rem;text-align:center;padding:1rem;
-    background:rgba(10,10,11,.86);
-  }
-  #screen-reel .endcard[hidden]{display:none}
-  .endcard-line{margin:0;font-family:Archivo,sans-serif;font-size:clamp(1rem,1.8vw,1.35rem);color:var(--stock);font-weight:600}
-  .endcard-actions{display:flex;gap:0.7rem;flex-wrap:wrap;justify-content:center}
-  .endcard-actions button{font-family:Archivo,sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;
-    padding:0.6rem 1rem;border:1px solid var(--stock-2);background:transparent;color:var(--stock)}
-  .endcard-actions .endcard-next{background:var(--stock);color:var(--ink);border-color:var(--stock)}
-  .endcard-actions .endcard-next[hidden]{display:none}
-
-  /* the strip: film base with perforations above and below the frames */
-  .strip{margin-top:0.9rem;background:#1B1C1F;overflow-x:auto;overflow-y:hidden;
-    scrollbar-width:thin;scrollbar-color:#3a3c42 transparent;scroll-snap-type:x proximity}
-  /* the film itself scrolls, so the perforations run the full length of the reel */
-  .strip-frames{list-style:none;margin:0;display:flex;gap:10px;width:max-content;min-width:100%;
-    padding:22px 14px 20px;
-    background:
-      linear-gradient(90deg,transparent 0 9px,#000 9px 21px,transparent 21px) 0 6px / 30px 9px repeat-x,
-      linear-gradient(90deg,transparent 0 9px,#000 9px 21px,transparent 21px) 0 calc(100% - 6px) / 30px 9px repeat-x,
-      #1B1C1F}
-  .strip-frames li{scroll-snap-align:start}
-  .frame-btn{
-    display:block;width:clamp(150px,17vw,212px);border:0;padding:0;background:none;cursor:pointer;
-    color:inherit;text-align:left;font-family:Archivo,sans-serif;
-  }
-  .frame-btn .pic{position:relative;display:block;aspect-ratio:16/9;background:#0c0d0f;overflow:hidden}
-  .frame-btn img{width:100%;height:100%;object-fit:cover;display:block;
-    filter:sepia(.35) saturate(.7) brightness(.62);transition:filter .2s ease}
-  .frame-btn:hover img{filter:sepia(.1) saturate(.95) brightness(.86)}
-  .frame-btn[aria-current="true"] img{filter:none}
-  .frame-btn .run{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--pencil)}
-  .frame-btn[aria-current="true"] .pic{box-shadow:0 0 0 2px var(--stock)}
-  /* edge numbers and the title live in the film margin, like edge code on stock */
-  .frame-btn .edge{display:flex;justify-content:space-between;gap:0.5rem;margin-top:6px;
-    font-size:0.68rem;color:#7D7A72;letter-spacing:0.04em;font-variant-numeric:tabular-nums}
-  .frame-btn .ttl{display:block;margin-top:2px;font-size:0.8rem;font-weight:600;color:var(--stock-2);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .frame-btn[aria-current="true"] .ttl{color:var(--stock)}
-  .frame-btn .missing{font-size:0.66rem}
-
-  /* the slate: the words for the clip in the gate */
-  .slatecard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,3rem);
-    margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--seam)}
-  .slate-story h3{margin:0 0 0.55rem;font-size:clamp(1.2rem,2vw,1.6rem);font-weight:700;letter-spacing:-0.015em;line-height:1.15}
-  #reel-about p{margin:0 0 0.7rem;max-width:62ch;color:var(--stock-2);line-height:1.68}
-  .slate-grid{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    border-top:1px solid var(--seam);border-left:1px solid var(--seam);align-self:start}
-  .slate-grid > div{padding:0.55rem 0.7rem 0.6rem;border-right:1px solid var(--seam);border-bottom:1px solid var(--seam);min-width:0}
-  .slate-grid > div.wide{grid-column:1 / -1}
-  .slate-grid.no-year > div:nth-child(2){grid-column:span 2}
-  .slate-grid > div[hidden]{display:none}
-  .slate-grid dt{font-family:Archivo,sans-serif;font-size:0.7rem;color:var(--graphite);letter-spacing:0.03em;margin-bottom:0.15rem}
-  .slate-grid dd{margin:0;font-family:Archivo,sans-serif;font-size:0.88rem;color:var(--stock);line-height:1.4}
-  .slate-grid .next dd{color:var(--stock-2)}
-  .slate-grid .next dd button{all:unset;cursor:pointer;color:var(--pencil);text-decoration:underline;text-underline-offset:3px}
-  .slate-grid .next dd button:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
-
-  .reel-foot{display:flex;justify-content:space-between;align-items:center;gap:0.8rem 1.5rem;flex-wrap:wrap;
-    margin-top:1.4rem;font-family:Archivo,sans-serif;font-size:0.88rem;color:var(--graphite)}
-  .reel-foot p{margin:0}
-  .autoadv{display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;color:var(--stock-2)}
-  .autoadv input{accent-color:var(--pencil);width:15px;height:15px;margin:0}
-
-  @media (max-width:760px){
-    .slatecard{grid-template-columns:1fr}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .tape,.frame-btn img{transition:none}
-  }
-  .thumb{overflow:hidden}
-  .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:#6b7078;font-family:Archivo,sans-serif;font-size:0.72rem}
-  .thumb .cap{position:absolute;left:0;right:0;bottom:0;padding:0.45rem 0.6rem;font-family:Archivo,sans-serif;font-size:0.75rem;
-    color:var(--stock-2);background:linear-gradient(to top,rgba(10,11,13,.85),rgba(10,11,13,0))}
-  /* drawn as a layer on top, so it still shows over a "missing file" label */
-  .thumb[aria-current="true"]::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-    box-shadow:inset 0 0 0 2px var(--pencil)}
-
-  /* group titles inside a section, set in the section-title serif at a smaller size */
-  .group{margin:2.4rem 0 1rem;font-family:"Source Serif 4",Georgia,serif;font-weight:400;
-    font-size:1.35rem;color:var(--stock-2);letter-spacing:-0.01em}
-  .group:first-of-type{margin-top:0}
-  .card .credit{margin-top:0.6rem;font-size:0.85rem;color:var(--graphite)}
-  /* a card that opens its own page: the title reads as text until hovered */
-  .card .card-link{color:inherit;text-decoration:none}
-  .card .card-link:hover{color:var(--pencil);text-decoration:underline}
-  a.plate{text-decoration:none}
-  /* a spot whose picture opens its own page */
-  a.screen{display:block}
-  a.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 200ms}
-  a.screen:hover img{opacity:.85}
-  .spot .credit{font-size:0.88rem;color:var(--graphite)}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
-  .card{background:var(--ink-2);border:1px solid var(--seam);display:flex;flex-direction:column}
-  .card .plate{position:relative;overflow:hidden;aspect-ratio:16/9;background:#1b1e23;display:grid;place-items:center;color:#6b7078;
-    font-family:Archivo,sans-serif;font-size:0.75rem;text-align:center;padding:0.5rem;opacity:1}
-  .card .body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:0.5rem;flex:1}
-  .card h3{margin:0;font-size:1.05rem;font-weight:600}
-  .card p{margin:0;color:var(--stock-2);font-size:0.95rem}
-  .card .spec{margin-top:auto;padding-top:0.6rem;font-family:Archivo,sans-serif;font-size:0.8rem;color:var(--graphite);
-    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-
-  .spot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,0.9fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:start;margin-bottom:2.25rem}
-  .spot .screen{margin-bottom:0}
-  .spot h3{margin:0 0 0.2rem;font-size:clamp(1.3rem,1.9vw,1.8rem);letter-spacing:-0.02em}
-  .spot .kicker{margin:0 0 0.9rem;color:var(--pencil);font-family:Archivo,sans-serif;font-size:0.85rem}
-  .spot p{margin:0 0 0.8rem;color:#DCDAD5}
-  .spot ul{margin:0 0 1rem;padding-left:1.1rem;color:var(--stock-2)}
-  .spot li{margin-bottom:0.35rem}
-  .btn{display:inline-block;font-family:Archivo,sans-serif;font-weight:600;font-size:0.9rem;
-    padding:0.6rem 1rem;background:var(--stock);color:var(--ink);text-decoration:none;border:1px solid var(--stock)}
-  .btn.ghost{background:transparent;color:var(--stock)}
-  .btn:hover{background:var(--pencil);border-color:var(--pencil);color:#0b0d10}
-  .btn-row{display:flex;gap:0.6rem;flex-wrap:wrap}
-
-  .cues{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,0.8fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-  .cue{display:grid;grid-template-columns:118px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--seam)}
-  .cue:first-child{border-top:0;padding-top:0}
-  .cue .when{font-family:Archivo,sans-serif;font-size:0.82rem;color:var(--graphite);padding-top:0.2rem}
-  .cue h3{margin:0;font-size:1.02rem;font-weight:600}
-  .cue .org{color:var(--stock-2);font-family:Archivo,sans-serif;font-size:0.85rem;margin:0.1rem 0 0.35rem}
-  .cue p{margin:0;color:#DCDAD5;font-size:0.95rem;max-width:58ch}
-  .aside{background:var(--ink-2);border:1px solid var(--seam);padding:1.2rem 1.25rem}
-  .aside h3{margin:0 0 0.5rem;font-size:0.95rem;font-weight:600}
-  .aside p{margin:0 0 0.8rem;color:var(--stock-2);font-size:0.95rem}
-  .aside ul{margin:0;padding-left:1.1rem;color:var(--stock-2);font-size:0.92rem}
-
-  .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,0.8fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-  .contact p{max-width:58ch;color:#DCDAD5}
-  .terms{margin:0 0 1.2rem;border-top:1px solid var(--seam)}
-  .terms > div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding:0.55rem 0;border-bottom:1px solid var(--seam)}
-  .terms dt{font-family:Archivo,sans-serif;font-size:0.82rem;color:var(--graphite);padding-top:0.1rem}
-  .terms dd{margin:0;font-family:Archivo,sans-serif;font-size:0.95rem;color:var(--stock)}
-  .contact .big{font-family:Archivo,sans-serif;font-size:clamp(1.3rem,2vw,1.8rem);font-weight:600;letter-spacing:-0.01em;margin:0 0 1rem;color:var(--stock)}
-
-  dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:94vh}
-  dialog.lb::backdrop{background:rgba(6,7,8,.92)}
-  dialog.lb figure{margin:0}
-  /* The viewer shows the whole image at the largest size that fits the window,
-     whatever its shape. It has its own class so nothing from the film cells applies. */
-  dialog.lb .lb-frame{position:relative;background:#0b0c0e;display:grid;place-items:center;color:#6b7078;
-    font-family:Archivo,sans-serif;min-width:min(60vw,600px);min-height:200px}
-  dialog.lb .lb-frame img,dialog.lb .lb-frame video{display:block;max-height:86vh;max-width:94vw;width:auto;height:auto;object-fit:contain}
-  dialog.lb figcaption{padding:0.7rem 0.2rem;font-family:Archivo,sans-serif;font-size:0.85rem;color:var(--stock-2);
-    display:flex;justify-content:space-between;gap:1rem}
-  dialog.lb .lb-nav{display:flex;gap:0.4rem;flex-wrap:wrap}
-  /* a board panel is tall and narrow: keep the viewer to the panel's width plus room to read */
-  dialog.lb.board-mode figure{width:min(94vw,640px)}
-  dialog.lb.board-mode .lb-frame{min-width:0;min-height:min(80vh,792px)}
-  dialog.lb.board-mode figcaption{flex-direction:column;align-items:flex-start;gap:0.7rem}
-  dialog.lb.board-mode #lb-cap{font-family:"Courier Prime","Courier New",monospace;font-size:0.92rem;line-height:1.45}
-  dialog.lb .lb-nav button[hidden]{display:none}
-  /* board panels are small originals, so the viewer shows them at twice size at most */
-  dialog.lb .lb-frame img.board-big{height:min(80vh,792px);width:auto;max-width:94vw}
-  dialog.lb .lb-code{font-weight:600;color:var(--stock);margin-right:0.6rem}
-  dialog.lb button{background:transparent;border:1px solid var(--seam);color:var(--stock);padding:0.3rem 0.7rem;cursor:pointer;font-size:0.85rem}
-
-  footer{border-top:1px solid var(--seam);padding:1.5rem 0 2.5rem;color:var(--graphite);
-    font-family:Archivo,sans-serif;font-size:0.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-  footer a{color:var(--graphite)}
-
-  .reel-nav{display:none}
-  .reel-nav .hint{margin:0 0 0.5rem;font-family:Archivo,sans-serif;font-size:0.8rem;color:var(--graphite)}
-  .reel-nav .chips{display:flex;flex-wrap:wrap;gap:0.4rem}
-  .reel-nav button{font-family:Archivo,sans-serif;font-size:0.85rem;font-weight:500;background:transparent;
-    color:var(--stock-2);border:1px solid var(--seam);padding:0.45rem 0.8rem;cursor:pointer}
-  .reel-nav button[aria-pressed="true"]{background:var(--stock);color:var(--ink);border-color:var(--stock)}
-
-  @media (max-width:900px){
-    .spot,.cues,.contact{grid-template-columns:1fr}
-    .projector{grid-template-columns:1fr;height:auto;gap:1rem}
-    .housing{display:none}
-    /* on a touchscreen a swipe on the film runs it instead of scrolling the page */
-    .film{touch-action:none}
-    .reel-nav{display:block}
-    .film{--proj-h:clamp(190px,30vh,250px)}
-    .readout{grid-template-columns:1fr;height:auto}
-    .cell{height:auto;width:100%}
-    .r-2{grid-column:span 1;grid-row-end:span 15}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition-duration:1ms !important;animation:none !important}
-  }
-</style>
+<link rel="icon" href="favicon.png">
+<script>
+/* links to the old site keep working */
+(function () {
+  var h = location.hash.slice(1), to = { images: "images.html", boards: "images.html#storyboards", nodes: "#projects", workflows: "#pipelines", work: "#experience", "work-history": "#experience" }[h] || (/^reel/.test(h) ? "reel.html" : "");
+  if (to) location.replace(to);
+})();
+</script>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
+<body class="home">
 
-<!-- ===== UNDER CONSTRUCTION: delete from here ===== -->
-<div class="construction" role="note">
-  <b>Under construction</b><span>New work is being added. Some sections are still being filled in.</span>
-</div>
-<!-- ===== to here, and the .construction CSS rule, when the site is finished ===== -->
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="#breakdowns">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<div class="wrap">
-  <header class="masthead">
-    <a class="name" href="#">Dan Oravasaari</a>
-    <div class="slate">
-      <span class="live">Available for work</span>
-      <span>Generative AI artist</span>
-      <span>Sacramento, CA / Remote</span>
-      <button class="sound" id="sound-toggle" aria-pressed="true" title="Projector sound">
-        <span class="glyph" aria-hidden="true"></span><span id="sound-label">Sound on</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ================= THE PROJECTOR ================= -->
-  <div class="projector">
-    <div class="housing" aria-hidden="true"><span><b>Scroll</b> or drag to run the reel</span></div>
-
-    <div class="film" id="film">
-      <div class="lamp" aria-hidden="true"></div>
-      <!-- the track is built and cloned by script so the film loops endlessly -->
-      <div class="track" id="track" role="tablist" aria-label="Portfolio sections">
-        <div class="perfs left" aria-hidden="true"></div>
-        <div class="perfs right" aria-hidden="true"></div>
-      </div>
-      <div class="falloff" aria-hidden="true"></div>
-      <div class="spill" aria-hidden="true"></div>
-      <div class="gatemark" aria-hidden="true"></div>
-    </div>
-
-    <!-- phones only: the film can't show its "scroll or drag" note there, so the
-         sections are also spelled out as buttons, with a line on how to run it -->
-    <nav class="reel-nav" aria-label="Sections">
-      <p class="hint">Swipe the film up or down, or pick a section</p>
-      <div class="chips" id="reel-chips"></div>
-    </nav>
-
-    <!-- what the gate is projecting, kept deliberately quieter than the film -->
-    <div class="readout">
-      <div class="cell" id="cell">
-        <!-- ASSET: one plate per section. Swap the ph div for a background-image. -->
-        <div class="ph" id="cell-ph">ASSET: plate</div>
-      </div>
-      <div class="caption">
-        <span class="roll" id="cell-roll">01 / 06</span>
-        <h1 id="cell-title">Reel</h1>
-        <p id="cell-sub">Shots and sequences. Staged and lit before the model sees them.</p>
+<!-- the opening. Swap hero.mp4 for your own cut; assets/home/hero.txt names each shot -->
+<header class="hero">
+  <video id="hero" src="assets/home/hero.mp4" poster="assets/home/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="A silent cut of Dan's shots and the technical layers behind them"></video>
+  <p class="hero-note" id="hero-note" hidden></p>
+  <div class="title">
+    <h1>Dan Oravasaari</h1>
+    <div class="title-row">
+      <p class="lead">Creative technologist and generative AI artist. I storyboard, composite, relight and finish shots with AI, and build the tools when they don't exist yet.</p>
+      <div class="btns">
+        <a class="btn full" href="reel.html">Watch the reel</a>
+        <a class="btn" href="Dan_Oravasaari_Resume.pdf">Resume (PDF)</a>
       </div>
     </div>
   </div>
+  <!-- the whole cut as one strip of color: every frame squeezed to a line, in order -->
+  <div class="strip">
+    <canvas id="strip" width="720" height="48" aria-hidden="true"></canvas>
+    <i id="strip-now" aria-hidden="true"></i>
+  </div>
+  <div class="cues"><ol id="cues"><li><a href="#projects">On-Set Studio</a></li></ol><button type="button" id="hero-pause">Pause</button></div>
+</header>
 
-<main class="stage">
-
-    <!-- ================= 01 REEL ================= -->
-    <section class="panel" id="p-reel" role="tabpanel" aria-labelledby="t-reel" data-active>
-      <div class="head">
-        <h2 class="vh">Reel</h2>
-        <div class="meta"><span id="reel-count">&nbsp;</span><span>2024 to 2026</span></div>
+<!-- ============ ON-SET STUDIO, the first showcase. Each button plays a clip from assets/onset ============ -->
+<section class="oss dark" id="projects">
+  <div class="in oss-head">
+    <h2>When the tool doesn't exist, I build it</h2>
+    <div>
+      <p class="lead">On-Set Studio is my 3D editor inside ComfyUI. You build the set, dress the cast, light it and move the camera, and the AI model follows the shot you made.</p>
+      <div class="btns">
+        <a class="btn full" href="onset.html">See how it works</a>
+        <a class="btn" href="assets/video/reel14.mp4" data-film="On-Set Studio 2.0 trailer">Play the 2.0 trailer</a>
       </div>
-      <!-- Everything in the Reel is built from assets/video/reel.txt:
-           the reels (tape labels), the clips on the film strip, and the slate text. -->
-      <div class="tapes" id="reel-tapes" role="tablist" aria-label="Reels"></div>
+    </div>
+  </div>
+  <div class="oss-screen"><video id="oss-video" src="assets/onset/style.mp4" poster="assets/onset/style.jpg" muted playsinline preload="metadata" aria-label="On-Set Studio 2.0 at work"></video></div>
+  <div class="in">
+    <p class="oss-say" id="oss-say">Stage it once. Here is one 3D scene rendered as live action, anime and stop motion.</p>
+    <div class="oss-list" id="oss-list" role="group" aria-label="What On-Set Studio does">
+      <button type="button" data-clip="style" data-say="Stage it once. Here is one 3D scene rendered as live action, anime and stop motion." aria-pressed="true">One shot, any style</button>
+      <button type="button" data-clip="prompt" data-say="Describe the shot and get a 3D set you can walk around and change." aria-pressed="false">Start with a sentence</button>
+      <button type="button" data-clip="draw" data-say="Sketch the floor plan and the walls go up." aria-pressed="false">Draw a building</button>
+      <button type="button" data-clip="ruin" data-say="Break walls by hand, or bring down the whole castle with one slider." aria-pressed="false">Ruin it</button>
+      <button type="button" data-clip="land" data-say="Put it in dunes, mesas or snow, or raise your own mountain." aria-pressed="false">Take it on location</button>
+      <button type="button" data-clip="face" data-say="One video drives the 3D actor, from any angle." aria-pressed="false">Capture a face</button>
+      <button type="button" data-clip="wear" data-say="Clothes, hair and beards, with cloth that follows every move." aria-pressed="false">Dress the cast</button>
+      <button type="button" data-clip="fall" data-say="No keyframes. His weight and the truck decide how he lands." aria-pressed="false">Let him fall</button>
+      <button type="button" data-clip="fx" data-say="Tornadoes, fire, water and magic, placed in the scene." aria-pressed="false">Add a storm</button>
+      <button type="button" data-clip="send" data-say="The AI gets depth, edges and mattes of the shot you built." aria-pressed="false">Send it to the model</button>
+    </div>
+    <p class="credit small">I designed and built the first release solo in three months. It's free to use, and version 2.0 is coming in January. The code is written with Claude, an AI from Anthropic, as my pair programmer. I also made <a href="https://github.com/IsItDanOrAi">ComfyUI-ExLoadout</a>, which reads and writes Excel data inside ComfyUI.</p>
+  </div>
+</section>
 
-      <div class="screen" id="screen-reel">
-        <video id="reel-player" controls playsinline preload="metadata"></video>
-        <div class="endcard" id="reel-end" hidden>
-          <p class="endcard-line" id="reel-end-line"></p>
-          <div class="endcard-actions">
-            <button type="button" class="endcard-next" id="reel-end-next"></button>
-            <button type="button" class="endcard-again" id="reel-end-again">Watch this reel again</button>
-          </div>
-        </div>
+<main>
+
+<!-- ============ ONE SHOT, TAKEN APART ============ -->
+<section class="peel light" id="breakdowns">
+  <div class="pin">
+    <div class="peel-copy">
+      <h2>One shot, taken apart</h2>
+      <p>The camera only saw two actors and a green wall. Everything else was added afterward, on my own PC. Pick a layer to see what it does.</p>
+      <div class="layers" id="layers">
+        <div><button type="button" data-layer="camera" aria-expanded="false">Camera</button><p>The solve. COLMAP and GLOMAP work out where the real camera was from the tracking markers, so everything I add sits in the same view and moves with it.</p></div>
+        <div><button type="button" data-layer="actors" aria-expanded="false">Actors</button><p>The key. CorridorKey pulls both actors off the green, then color match and light wrap settle them into the room.</p></div>
+        <div><button type="button" data-layer="standins" aria-expanded="false">Stand-ins</button><p>The light. A tracked 3D body follows each actor inside On-Set Studio, my own tool. You never see them. They catch the sun and throw the shadows, shown here in blue.</p></div>
+        <div><button type="button" data-layer="room" aria-expanded="false">Room</button><p>The backdrop. Projected through the solved camera with its own depth, so it holds still in the shot's perspective.</p></div>
+        <div><button type="button" data-layer="all">Put it back together</button></div>
       </div>
-
-      <div class="strip" id="reel-strip">
-        <ol class="strip-frames" id="thumbs-reel" aria-label="Clips in this reel"></ol>
+      <p><a href="greenscreen.html">See every step of this shot</a></p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="stack" id="stack">
+        <img class="layer" data-layer="room" src="assets/home/layer-room.jpg" alt="">
+        <img class="layer" data-layer="standins" src="assets/home/layer-standins.webp" alt="">
+        <img class="layer" data-layer="actors" src="assets/home/layer-actors.webp" alt="">
+        <img class="layer" data-layer="camera" src="assets/home/layer-camera.webp" alt="">
+        <img class="layer whole" src="assets/home/final.jpg" alt="">
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="slatecard" id="reel-slate" aria-live="polite">
-        <div class="slate-story">
-          <h3 id="reel-title"></h3>
-          <div id="reel-about"></div>
-        </div>
-        <dl class="slate-grid">
-          <div><dt>Clip</dt><dd id="reel-pos"></dd></div>
-          <div><dt>Reel</dt><dd id="reel-name"></dd></div>
-          <div id="reel-year-row"><dt>Year</dt><dd id="reel-year"></dd></div>
-          <div id="reel-role-row" class="wide"><dt>Role</dt><dd id="reel-role"></dd></div>
-          <div id="reel-tools-row" class="wide"><dt>Tools</dt><dd id="reel-tools"></dd></div>
-          <div class="wide next"><dt>Up next</dt><dd id="reel-next"></dd></div>
-        </dl>
+<!-- ============ RELIGHT ============ -->
+<section class="relight dark" id="overload">
+  <canvas id="light" width="1600" height="844" role="img" aria-label="A man looking at his open hand, lit by a light that follows your pointer"></canvas>
+  <div class="relight-copy">
+    <h2>I relight footage after it's shot</h2>
+    <p>Move the light across him. This is a filmed close-up from my shot Overload with its original light taken out. A layer underneath records which way every bit of skin and cloth faces, so a new light knows where to land.</p>
+    <div class="swatches" id="swatches">
+      <button type="button" class="btn" data-col=".35,.62,1.7" aria-pressed="true">Electric</button>
+      <button type="button" class="btn" data-col="1.75,1,.48" aria-pressed="false">Tungsten</button>
+      <button type="button" class="btn" data-raw aria-pressed="false">Show the layer</button>
+    </div>
+  </div>
+</section>
+<section class="overload dark">
+  <a class="overload-film" href="overload.html" aria-label="Overload, the full breakdown">
+    <video data-loop src="assets/overload/final.mp4" poster="assets/overload/poster_final.jpg" muted loop playsinline preload="none"></video>
+  </a>
+  <div class="in overload-copy">
+    <h3>Overload</h3>
+    <p>Two actors on green and an empty hallway, none of it shot together. Rain, darkness, relit close-ups and lightning, finished in about three working days.</p>
+    <a class="btn full" href="overload.html">Take Overload apart</a>
+  </div>
+</section>
+
+<!-- ============ STORYBOARDS. boards-pile.webp is a picture of 300 prints; the scenes laid on top come from assets/images/boards.txt ============ -->
+<section class="boards" id="storyboards">
+  <img class="heap" src="assets/home/boards-pile.webp" alt="" width="2400" height="1500" loading="lazy">
+  <div class="in table">
+    <div class="brief">
+      <h2>About 300 storyboards in five days</h2>
+      <p>GammaTime's holiday special, <em>Miracle on Dream Street</em>, had a script that had fallen behind schedule. I boarded all of it, every frame with its shot number and camera direction. This is one scene from the pile, in shot order.</p>
+      <div class="brief-do"><button type="button" class="btn full" id="pull">Pull another scene</button><a href="storyboards.html">How the boards were made</a></div>
+    </div>
+    <div class="deal" id="deal" tabindex="0" role="group" data-start="27"></div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="tools dark" id="method">
+  <div class="in band">
+    <div class="method">
+      <div>
+        <h2>Method, an actor made from one photo</h2>
+        <p>One photo, one voice clip and one line of text. It talks with you, shows emotion and takes direction like "look angry" or "a bit more". It runs live on one home PC.</p>
+        <a class="btn" href="method.html">How Method works</a>
       </div>
+      <video data-loop src="assets/home/method-loop.mp4" poster="assets/work/method01.jpg" muted loop playsinline preload="none" aria-label="From the Method trailer: one photo, one voice clip, one line of text"></video>
+    </div>
+  </div>
+</section>
 
-      <div class="reel-foot">
-        <label class="autoadv"><input type="checkbox" id="reel-auto" checked> Play the next clip automatically</label>
-        <p>
-        Full playlist on <a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a>.
-        </p>
+<!-- ============ PIPELINES ============ -->
+<section class="pipes light" id="pipelines">
+  <div class="wipe" data-from="50" data-l="Beach" data-r="Snow" data-sweep>
+    <img src="assets/home/product-beach.jpg" alt="Two cold brew cans on a beach" loading="lazy">
+    <img class="b" src="assets/home/product-snow.jpg" alt="The same two cans, same angle, in snow" loading="lazy">
+  </div>
+  <div class="pipes-copy">
+    <h2>I build pipelines, then teach the team to run them</h2>
+    <p class="lead">For Copley I built a workflow that takes any product photo and gives it a new shot and a new place to be. Same cans, same angle, new light. I integrated it end to end and trained the team on it.</p>
+    <div class="pair one">
+      <figure>
+        <img src="assets/work/flow01.jpg" alt="A photo of a bearded man beside his illustrated version" loading="lazy">
+        <figcaption><b>Photo to character.</b> One photo in, a finished character out, in the client's illustrated style, with no manual work per image.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOXES TO A POSE. Both pictures are made from the same cover ============ -->
+<section class="pose dark" id="pose">
+  <div class="in band pose-grid">
+    <div class="pose-say">
+      <h2>I lay out the whole shot before the model draws it</h2>
+      <p class="lead">A bounding box normally says where a character stands. I gave the heads, fists and hands their own boxes too, so the same data that places a character also poses it.</p>
+      <p>The title, the explosion and the footer get boxes as well. One layout holds the pose, the props and the type, so the picture gets composed instead of rolled for. OpenPose skeletons and 3D pose nodes plug into the same workflow.</p>
+      <p class="small quiet">Drag across the cover to go from the layout to the finished art. The boxes were redrawn over the final image to show the idea.</p>
+    </div>
+    <div class="wipe" data-from="38" data-l="Layout" data-r="Finished" data-sweep>
+      <img src="assets/work/pose-layout.webp" alt="Labeled boxes for the title, two heads, four hands, the explosion and the footer" width="1184" height="1760" loading="lazy">
+      <img class="b" src="assets/work/pose-cover.webp" alt="The finished comic cover, The Rift: War in the Sky, with the same boxes over it" width="1184" height="1760" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ DUCK, DUCK ============ -->
+<section class="duck dark bulb" id="duck">
+  <div class="in band duck-grid">
+    <div>
+      <h2>Duck, Duck</h2>
+      <p class="lead">The playground game, played completely straight as a 1990s crime thriller. Everyone in the circle is a duck. One of them is lying.</p>
+      <p>My concept, generated in Seedance 2.5 and cut to 36 seconds. The whole joke rides on one badly altered nametag.</p>
+      <a class="btn full" href="duck.html">How the joke was built</a>
+    </div>
+    <div class="duck-film">
+      <div class="nametag" aria-hidden="true"><s>GOOSE</s><b>DUCK</b></div>
+      <video class="filled" src="assets/video/reel13.mp4" poster="assets/work/duck-goose.jpg" controls playsinline preload="none" aria-label="Duck, Duck trailer"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about page" id="about">
+  <div class="in band about-grid">
+    <h2>I started with graphite, acrylics and clay</h2>
+    <div>
+      <p class="lead">I trained my eye as a studio artist, with a long pull toward technology. Where the two meet is still my favorite playground.</p>
+      <p>I've worked with AI since 2022 and in Photoshop for over twenty years. The tools keep changing. Knowing what looks right doesn't.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE, set like end credits ============ -->
+<section class="credits-roll dark" id="experience">
+  <div class="in band">
+    <h2>Experience</h2>
+    <ol class="roll">
+      <li><div class="who">AI artist and storyboard artist<span>Sep 2025 to now</span></div><div class="what"><b>GammaTime</b><p>Boarded a full script in under a week. Made the stills that episodes cut to for photographs and remembered moments, across several shows including documentary-style true crime.</p></div></li>
+      <li><div class="who">ComfyUI workflow developer<span>Jul to Aug 2026</span></div><div class="what"><b>Private client</b><p>Automated a photo-to-character pipeline end to end, with skin tone matched and the client's pose and outfit left untouched.</p></div></li>
+      <li><div class="who">AI video artist<span>Apr to May 2026</span></div><div class="what"><b><em>The Magnificent Ambersons</em> recreation</b><p>Worked directly with the producer on proof-of-concept shots for a funding pitch to rebuild the film's lost footage.</p></div></li>
+      <li><div class="who">Software contractor<span>Oct to Nov 2025</span></div><div class="what"><b>Copley</b><p>Designed the product photography pipeline above, integrated it, and taught the team ComfyUI.</p></div></li>
+      <li><div class="who">Animator<span>Sep 2024 to Jan 2025</span></div><div class="what"><b>TCL Research America</b><p>Part of the team on a show that aired on the TCL network and screened at the TCL Chinese Theatre in Los Angeles. Several shots are mine, and so are all of the multilingual dubbing and the final montage.</p></div></li>
+      <li><div class="who">Director of Artificial Intelligence<span>Mar 2024</span></div><div class="what"><b>Sucasas Cinema</b><p>Took over a stalled VFX package one week before the deadline and delivered 20+ shots on time, roughly 90% of the film.</p></div></li>
+      <li><div class="who">Senior Editor<span>Nov 2011 to Sep 2015</span></div><div class="what"><b>PlayStation LifeStyle</b><p>Ran a multinational writing team.</p></div></li>
+      <li><div class="who">Card game artist<span>Jan 2011 to May 2014</span></div><div class="what"><b>Last Man Standing Productions</b><p>Collectible card art across several releases.</p></div></li>
+    </ol>
+    <p class="roll-end"><a class="btn" href="Dan_Oravasaari_Resume.pdf">Full resume (PDF)</a></p>
+  </div>
+</section>
+
+<!-- ============ CONTACT, the closing shot ============ -->
+<section class="contact" id="contact">
+  <img src="assets/home/closing.jpg" alt="An astronaut runs down a canyon road ahead of a dust storm" loading="lazy">
+  <div class="in contact-in">
+    <h2>Looking for a team making AI images and video, ideally in film and television</h2>
+    <div class="contact-row">
+      <dl>
+        <div><dt>Email</dt><dd data-email></dd></div>
+        <div><dt>Work</dt><dd>Full-time, part-time, contract or freelance</dd></div>
+        <div><dt>Where</dt><dd>Remote, hybrid or in the office. Based in Sacramento, open to relocating.</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn full" href="https://www.linkedin.com/in/danoravasaari/">Message me on LinkedIn</a>
+        <a class="btn" href="Dan_Oravasaari_Resume.pdf">Resume (PDF)</a>
       </div>
-    </section>
-
-    <!-- ================= 02 IMAGES ================= -->
-    <section class="panel" id="p-images" role="tabpanel" aria-labelledby="t-images">
-      <div class="head">
-        <h2 class="vh">Images</h2>
-        <div class="meta" id="images-count">&nbsp;</div>
-      </div>
-      <div class="filters" data-filter-for="sheet-images">
-        <!-- One button per category list. A button whose list is empty is hidden
-             automatically, so a category can sit ready until it has work in it. -->
-        <button aria-pressed="true" data-f="all">All</button>
-        <button aria-pressed="false" data-f="key">Key Art &amp; Advertising</button>
-        <button aria-pressed="false" data-f="still">Film &amp; TV Stills</button>
-        <button aria-pressed="false" data-f="char">Characters</button>
-        <button aria-pressed="false" data-f="env">Environments</button>
-        <button aria-pressed="false" data-f="board">Storyboards</button>
-        <button aria-pressed="false" data-f="anim">Animation</button>
-      </div>
-      <!-- Built by the script from the category lists in assets/images/. No tiles live here. -->
-      <div class="sheet" id="sheet-images"></div>
-      <!-- Storyboards view: built from assets/images/boards.txt, shown in place of the
-           grid when Storyboards is picked. Panels live in assets/images/ -->
-      <div class="boards" id="boards" hidden>
-        <p class="boards-intro" id="boards-intro"></p>
-      </div>
-    </section>
-
-    <!-- ================= 03 WORKFLOWS ================= -->
-    <section class="panel" id="p-workflows" role="tabpanel" aria-labelledby="t-workflows">
-      <div class="head">
-        <h2 class="vh">Workflows</h2>
-        <div class="meta" id="flow-count">&nbsp;</div>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="plate"><img src="assets/work/flow01.jpg" alt="" loading="lazy"></div>
-          <div class="body">
-            <h3>Photo to template character</h3>
-            <p>One photo plus a gender selection returns a fixed character template with the head replaced in the template's style and skin tone matched. Fully automated.</p>
-            <div class="spec"><span>SAM 3 &middot; Qwen3-VL &middot; Flux.2 Klein</span><span>2026</span></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="plate"><img src="assets/work/flow02.jpg" alt="" loading="lazy"></div>
-          <div class="body">
-            <h3>Product photography pipeline</h3>
-            <p>Any product image becomes a new shot and background. Built for a client, integrated end to end, and the team was trained to run it.</p>
-            <div class="spec"><span>ComfyUI</span><span>2025</span></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="plate"><img src="assets/work/flow03.jpg" alt="" loading="lazy"></div>
-          <div class="body">
-            <h3>Bounding boxes to a posed character</h3>
-            <p>A bounding box usually tells the model only where a character stands. Here every limb gets its own box, down to the hands and feet, so the same data that places the character also poses it. OpenPose skeletons and 3D poser nodes plug into the same graph as alternative pose sources.</p>
-            <div class="spec"><span>BBOX &middot; OpenPose &middot; 3D pose nodes</span><span>2026</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= 04 CUSTOM NODES ================= -->
-    <section class="panel" id="p-nodes" role="tabpanel" aria-labelledby="t-nodes">
-      <div class="head">
-        <h2 class="vh">Projects</h2>
-        <div class="meta"><span>On-Set Studio 1.0.0</span><span>September 2026</span></div>
-      </div>
-
-      <!-- PROJECTS has two groups: Tools (things people can install and use) and
-           Explorations (ideas built to see what was possible). Add a card to either. -->
-      <h3 class="group">Tools</h3>
-      <div class="spot">
-        <div>
-          <!-- ASSET: screen recording, 30 to 45s: stage a scene, then the generated result -->
-          <div class="screen">
-            <video src="assets/video/onset.mp4" poster="assets/video/onset-poster.jpg"
-                   controls playsinline preload="metadata"></video>
-          </div>
-          <div class="screen-cap"><span><b>On-Set Studio</b> &middot; stage, light, shoot, then generate</span><span>Built solo in three months</span></div>
-        </div>
-        <div>
-          <h3>On-Set Studio</h3>
-          <p class="kicker">A virtual soundstage that runs inside ComfyUI. Free.</p>
-          <p>Stage rigged characters, light them, place and move the camera, then hand the model the scene you actually built instead of a description of it.</p>
-          <ul>
-            <li>Pixel-aligned depth, normal, canny, and OpenPose passes, mattes, beauty renders, and scene JSON, as stills or sequences</li>
-            <li>Camera rail and shot system with a multi-camera View Finder</li>
-            <li>Lighting rigs with 19 portrait presets and physical bounce</li>
-            <li>Gaussian splat sets with character occlusion, reference-plate camera matching, and text-to-motion animation through NVIDIA's ARDY</li>
-          </ul>
-          <div class="btn-row">
-            <a class="btn" href="https://github.com/IsItDanOrAi/ComfyUI-On-Set-Studio">GitHub</a>
-            <a class="btn ghost" href="https://github.com/sponsors/IsItDanOrAi">Sponsor</a>
-          </div>
-        </div>
-      </div>
-
-
-      <h3 class="group">Breakdowns</h3>
-      <div class="spot">
-        <div>
-          <!-- ASSET: assets/overload/card.jpg, 16:9, a frame from the finished wide -->
-          <a class="screen" href="overload.html" data-same-tab aria-label="Overload: watch the VFX breakdown">
-            <img src="assets/overload/card.jpg" alt="Overload: a floating man fires lightning down a dark, rain-soaked hallway" loading="lazy">
-          </a>
-          <div class="screen-cap"><span><b>Overload</b> &middot; a VFX breakdown</span><span>Made in about three working days</span></div>
-        </div>
-        <div>
-          <h3>Overload</h3>
-          <p class="kicker">Green-screen plates to a finished lightning sequence. Built in ComfyUI.</p>
-          <p>A floating man drains a hallway's lights into the charge in his hands, then attacks. None of it was shot together: two actors on green and an empty hallway, from ActionVFX practice plates.</p>
-          <ul>
-            <li>Keyed with CorridorKey 2.0, every strand of hair kept</li>
-            <li>Camera solved from the empty hallway, so both actors sit on the same floor</li>
-            <li>Filmed close-ups taken dark and relit by their own normals</li>
-            <li>Lightning from my own FX Studio node: charge on both ends, timed to the shot</li>
-          </ul>
-          <p class="credit">Custom nodes written with Claude, an AI from Anthropic, as pair programmer.</p>
-          <div class="btn-row">
-            <a class="btn" href="overload.html" data-same-tab>See the breakdown</a>
-            <a class="btn ghost" href="overload.html#watch" data-same-tab>Watch the video</a>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="group">Explorations</h3>
-      <div class="spot">
-        <div>
-          <!-- ASSET: assets/work/method01.jpg, 16:9, the Method wordmark -->
-          <a class="screen" href="method.html" data-same-tab aria-label="Method: watch the trailer and see how it works">
-            <img src="assets/work/method01.jpg" alt="Method" loading="lazy">
-          </a>
-          <div class="screen-cap"><span><b>Method</b> &middot; a digital actor from one photo and one voice</span><span>2026</span></div>
-        </div>
-        <div>
-          <h3>Method</h3>
-          <p class="kicker">Software for digital actors. A personal proof of concept.</p>
-          <p>Give it one photo, one short voice clip and a line about who the character is. It builds a photoreal head, clones the voice, has the AI write the personality, and puts a character on stage that you can talk to.</p>
-          <ul>
-            <li>Answers in its own voice, with lip sync, and emotion in its face and voice</li>
-            <li>Takes spoken direction like an actor: "look angry", "a bit more", "sit"</li>
-            <li>Two characters can play a scene together, improvised or half-scripted</li>
-            <li>Runs in the browser and in VR, entirely on one home PC, no paid services</li>
-          </ul>
-          <p class="credit">Designed, directed and tested by me. Code written with Claude, an AI from Anthropic, as pair programmer.</p>
-          <div class="btn-row">
-            <a class="btn" href="method.html" data-same-tab>Watch the trailer</a>
-            <a class="btn ghost" href="method.html#how" data-same-tab>How it works</a>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="group">Utilities</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="plate"><img src="assets/work/node01.jpg" alt="" loading="lazy"></div>
-          <div class="body">
-            <h3>ComfyUI-ExLoadout</h3>
-            <p>Read and write Excel spreadsheet data inside ComfyUI workflows.</p>
-            <div class="spec"><span>Python</span><span><a href="https://github.com/IsItDanOrAi">GitHub</a></span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= 05 WORK ================= -->
-    <section class="panel" id="p-work" role="tabpanel" aria-labelledby="t-work">
-      <div class="head">
-        <h2 class="vh">Work</h2>
-        <div class="meta"><a href="/Dan_Oravasaari_Resume.pdf">Resume (PDF)</a></div>
-      </div>
-      <div class="cues">
-        <div>
-          <div class="cue"><div class="when">Sep 2025 to now</div><div>
-            <h3>AI Artist &amp; Storyboard Artist</h3><div class="org">GammaTime, remote, freelance</div>
-            <p>Storyboarded a full script in one week, 300 frames, for a long-form special that had fallen behind schedule. Made the AI stills episodes cut to for photographs and referenced moments, across several shows including documentary-style true crime.</p>
-          </div></div>
-          <div class="cue"><div class="when">Jul to Aug 2026</div><div>
-            <h3>ComfyUI Workflow Developer</h3><div class="org">Private client, remote</div>
-            <p>Fully automated photo-to-template character pipeline. See Workflows.</p>
-          </div></div>
-          <div class="cue"><div class="when">Apr to May 2026</div><div>
-            <h3>AI Video Artist</h3><div class="org"><em>The Magnificent Ambersons</em> recreation, remote</div>
-            <p>Proof-of-concept shots with the producer for a funding pitch to rebuild the film's lost footage with AI. LTX 2.5 in ComfyUI.</p>
-          </div></div>
-          <div class="cue"><div class="when">Oct to Nov 2025</div><div>
-            <h3>Software Contractor</h3><div class="org">Copley, remote</div>
-            <p>Designed an AI product photography pipeline, integrated it end to end, and taught the team to run it.</p>
-          </div></div>
-          <div class="cue"><div class="when">Sep 2024 to Jan 2025</div><div>
-            <h3>Animator</h3><div class="org">TCL Research America</div>
-            <p>AI facial animation and lip-sync on a team production that aired on the TCL network and screened at the TCL Chinese Theatre in Los Angeles. Several shots are mine, and all of the multilingual dubbing and the final montage. Midjourney and Kling.</p>
-          </div></div>
-          <div class="cue"><div class="when">Mar 2024</div><div>
-            <h3>Director of Artificial Intelligence</h3><div class="org">Sucasas Cinema</div>
-            <p>Took over a stalled VFX package one week from the deadline and delivered 20+ shots on time, roughly 90% of the film.</p>
-          </div></div>
-        </div>
-        <aside class="aside">
-          <h3>About</h3>
-          <p>I started as a studio artist in graphite, acrylics, and clay, with a long pull toward technology. The two merging has always been my favorite playground. I've been working with AI since Stable Diffusion's 2022 debut, and in Photoshop for over twenty years.</p>
-          <h3>Tools</h3>
-          <ul>
-            <li>ComfyUI, Midjourney, Kling, Flux.2 Klein, LTX, MiniMax H3</li>
-            <li>Premiere Pro, Photoshop, Unreal Engine 5, Mixamo</li>
-            <li>Gaussian splats, ControlNet, IP-Adapter, LoRA</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================= 06 CONTACT ================= -->
-    <section class="panel" id="p-contact" role="tabpanel" aria-labelledby="t-contact">
-      <div class="head">
-        <h2 class="vh">Contact</h2>
-      </div>
-      <div class="contact">
-        <div>
-          <p class="big">Looking for work on a team making AI images and video, ideally in film and television.</p>
-          <dl class="terms">
-            <div><dt>Work</dt><dd>Full-time, part-time, contract, freelance</dd></div>
-            <div><dt>Where</dt><dd>Remote, hybrid, in the office</dd></div>
-            <div><dt>Based</dt><dd>Sacramento area. Open to relocating with relocation assistance.</dd></div>
-          </dl>
-          <p>Also happy to talk through a shot you're stuck on. I reply to everything.</p>
-          <div class="btn-row" style="margin-top:1rem">
-            <a class="btn" href="https://www.linkedin.com/in/danoravasaari/">Message on LinkedIn</a>
-            <a class="btn ghost" href="/Dan_Oravasaari_Resume.pdf">Resume (PDF)</a>
-          </div>
-          <p id="email-slot" style="margin-top:1.2rem;font-family:Archivo,sans-serif;font-size:0.9rem;color:var(--graphite)"><noscript>Reach me through LinkedIn.</noscript></p>
-        </div>
-        <aside class="aside">
-          <h3>Elsewhere</h3>
-          <ul>
-            <li><a href="https://github.com/IsItDanOrAi">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a></li>
-            <li><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube reel</a></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <span>Dan Oravasaari &middot; Sacramento, CA</span>
-    <span><a href="https://github.com/IsItDanOrAi">GitHub</a> &middot; <a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a></span>
-  </footer>
-</div>
-
-<dialog class="lb" id="lb">
-  <figure>
-    <div class="lb-frame" id="lb-frame">image</div>
-    <figcaption><span id="lb-cap"></span><span class="lb-nav"><button id="lb-prev" hidden>Previous shot</button><button id="lb-next" hidden>Next shot</button><button id="lb-close">Close</button></span></figcaption>
-  </figure>
-</dialog>
-
-<script>
-(function () {
-  var SITE_VERSION = "portfolio-v41 (Overload copy wording)";
-  try { console.log("%c" + SITE_VERSION, "color:#4C93D6;font-weight:bold"); } catch (e) {}
-
-  // ---------- the sections that live on the film ----------
-  // Splicing a new page in later means adding one entry here. Nothing else changes.
-  // Every image on this page is loaded by filename. Drop a file with the right name
-  // into the right folder and it appears. Nothing here needs editing to add artwork.
-  // See the FILE MANIFEST comment at the top of this document for the full list.
-  var SECTIONS = [
-    { id:"p-reel",      no:"01", tag:"Reel",         sub:"Shots and sequences. Staged and lit before the model sees them.",
-      img:"assets/film/cell01.jpg", plate:"assets/plates/reel01.jpg" },
-    { id:"p-images",    no:"02", tag:"Images",       sub:"Key art, characters, storyboards, product work, and the assets a scene cuts to.",
-      img:"assets/film/cell02.jpg", plate:"assets/plates/reel02.jpg" },
-    { id:"p-workflows", no:"03", tag:"Workflows",    sub:"ComfyUI pipelines built for clients and for my own work.",
-      img:"assets/film/cell03.jpg", plate:"assets/plates/reel03.jpg" },
-    { id:"p-nodes",     no:"04", tag:"Projects", sub:"Personal tools, and ideas I built to see what was possible.",
-      img:"assets/film/cell04.jpg", plate:"assets/plates/reel04.jpg" },
-    { id:"p-work",      no:"05", tag:"Work",         sub:"Where the work above was made, and who I am.",
-      img:"assets/film/cell05.jpg", plate:"assets/plates/reel05.jpg" },
-    { id:"p-contact",   no:"06", tag:"Contact",      sub:"Full-time, part-time, contract or freelance. Remote, hybrid or in the office.",
-      img:"assets/film/cell06.jpg", plate:"assets/plates/reel06.jpg" }
-  ];
-  var N = SECTIONS.length;
-
-  var film = document.getElementById("film");
-  var track = document.getElementById("track");
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
-
-  // forward declaration so render() can call the probe defined further down
-  var probeBackground = function () {};
-
-  // ---------- five slots, recycled ----------
-  // The film used to hold five whole copies of every section, thirty frames, each with
-  // a filtered image and a grain overlay in a blend mode, all inside a will-change
-  // layer. The compositor had to re-rasterise roughly sixty filtered layers on every
-  // move, and that pressure accumulated until the tab locked up. Only five frames are
-  // ever visible, so only five exist. Their CONTENT is reassigned as the film runs,
-  // which also removes the need to jump the track back into a middle copy.
-  var SLOTS = 5, MID = 2;
-  var slots = [];
-  for (var k = 0; k < SLOTS; k++) {
-    var b = document.createElement("button");
-    b.className = "frame";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", "false");
-    b.dataset.slot = String(k);
-    b.innerHTML = '<div class="art"></div><span class="no"></span><h2 class="tag"></h2>';
-    track.appendChild(b);
-    slots.push(b);
-  }
-
-  var cur = 0;              // which section is in the gate
-  var animating = false;
-  var dragged = false;
-
-  function mod(n, m) { return ((n % m) + m) % m; }
-
-  // paint the five slots from the current position outward
-  function render() {
-    slots.forEach(function (slot, k) {
-      var sec = SECTIONS[mod(cur + (k - MID), N)];
-      if (slot.dataset.sec === sec.id) return;        // nothing changed, leave it alone
-      slot.dataset.sec = sec.id;
-      slot.setAttribute("aria-controls", sec.id);
-      var art = slot.querySelector(".art");
-      art.style.backgroundImage = "url(" + sec.img + ")";
-      probeBackground(art, sec.img, sec.img.split("/").pop());
-      slot.querySelector(".no").textContent = sec.no;
-      slot.querySelector(".tag").textContent = sec.tag;
-    });
-    slots.forEach(function (slot, k) { slot.setAttribute("aria-selected", String(k === MID)); });
-  }
-
-  function currentTranslate() {
-    var t = getComputedStyle(track).transform;
-    if (!t || t === "none") return 0;
-    if (window.DOMMatrixReadOnly) {
-      try { return new DOMMatrixReadOnly(t).m42; } catch (e) {}
-    }
-    var m = t.match(/matrix.*\((.+)\)/);
-    if (!m) return 0;
-    var v = m[1].split(",").map(parseFloat);
-    return v.length === 6 ? v[5] : v[13];
-  }
-
-  function setY(y, instant) {
-    if (instant) track.classList.add("jump");
-    track.style.transform = "translateY(" + y + "px)";
-    if (instant) { void track.offsetHeight; track.classList.remove("jump"); }
-  }
-
-  // put a given slot in the gate. Measured, so it cannot drift.
-  function centre(slotIndex, instant) {
-    var f = slots[slotIndex];
-    if (!f) return;
-    var fr = f.getBoundingClientRect();
-    var fl = film.getBoundingClientRect();
-    setY(currentTranslate() + ((fl.top + fl.height / 2) - (fr.top + fr.height / 2)), instant);
-  }
-
-  // history writes are rate-limited by the browser, so only write once things settle
-  var hashTimer = null, pendingHash = null;
-  function queueHash(frag) {
-    pendingHash = frag;
-    clearTimeout(hashTimer);
-    hashTimer = setTimeout(function () {
-      try { history.replaceState(null, "", "#" + pendingHash); } catch (e) {}
-    }, 600);
-  }
-
-  function select(index, push) {
-    var sec = SECTIONS[index];
-    panels.forEach(function (p) {
-      if (p.id === sec.id) p.setAttribute("data-active", ""); else p.removeAttribute("data-active");
-    });
-    document.getElementById("cell-title").textContent = sec.tag;
-    document.getElementById("cell-sub").textContent = sec.sub;
-    document.getElementById("cell-roll").textContent = sec.no + " / " + String(N).padStart(2, "0");
-    var ph = document.getElementById("cell-ph");
-    ph.textContent = "";
-    ph.style.backgroundImage = "url(" + sec.plate + ")";
-    ph.style.backgroundSize = "cover";
-    ph.style.backgroundPosition = "center";
-    probeBackground(ph, sec.plate, sec.plate.split("/").pop());
-    if (push) queueHash(sec.id.replace(/^p-/, ""));
-    var chips = document.querySelectorAll("#reel-chips button");
-    for (var c = 0; c < chips.length; c++) chips[c].setAttribute("aria-pressed", String(c === index));
-  }
-
-  // once the run finishes, adopt the new position and quietly re-register the film
-  var settleTimer = null, pendingDelta = 0;
-  function settle() {
-    clearTimeout(settleTimer);
-    if (pendingDelta) {
-      cur = mod(cur + pendingDelta, N);
-      pendingDelta = 0;
-      render();
-      centre(MID, true);
-    }
-    animating = false;
-  }
-  track.addEventListener("transitionend", function (e) {
-    if (e.propertyName === "transform" && e.target === track) settle();
-  });
-
-  // run the film by dir cells. dir is limited by how many slots exist either side.
-  function advance(dir) {
-    if (!dir) return;
-    if (animating) settle();                       // a new gesture adopts the last one
-    dir = Math.max(-MID, Math.min(MID, dir));
-    animating = true;
-    pendingDelta = dir;
-    tick();
-    select(mod(cur + dir, N), true);               // the page changes as the film runs
-    centre(MID + dir, false);
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 900);
-  }
-
-  track.addEventListener("click", function (e) {
-    if (dragged) { dragged = false; return; }
-    var f = e.target.closest(".frame");
-    if (!f) return;
-    advance(parseInt(f.dataset.slot, 10) - MID);
-  });
-
-  // the wheel runs the film. Listening on the whole projector, not just the film,
-  // so the gesture works anywhere near it.
-  var projector = document.querySelector(".projector");
-  var wheelLock = false, wheelRaf = 0, pendingDir = 0;
-  function onWheel(e) {
-    var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (Math.abs(d) < 8) return;
-    e.preventDefault();
-    if (wheelLock) return;
-    // coalesce the burst of events a trackpad sends into one move per frame
-    pendingDir = d > 0 ? 1 : -1;
-    if (wheelRaf) return;
-    wheelRaf = requestAnimationFrame(function () {
-      wheelRaf = 0;
-      wheelLock = true;
-      advance(pendingDir);
-      setTimeout(function () { wheelLock = false; }, 280);
-    });
-  }
-  projector.addEventListener("wheel", onWheel, { passive:false });
-
-  // drag the film like a strip of stock
-  var dragY = null;
-  film.addEventListener("pointerdown", function (e) { dragY = e.clientY; dragged = false; film.setPointerCapture(e.pointerId); });
-  film.addEventListener("pointermove", function (e) {
-    if (dragY === null) return;
-    var dy = e.clientY - dragY;
-    if (Math.abs(dy) > 34) { advance(dy < 0 ? 1 : -1); dragY = e.clientY; dragged = true; }
-  });
-  film.addEventListener("pointerup", function (e) { dragY = null; try { film.releasePointerCapture(e.pointerId); } catch (err) {} });
-  film.addEventListener("pointercancel", function () { dragY = null; });
-
-  // keyboard works from anywhere on the projector
-  projector.setAttribute("tabindex", "0");
-  projector.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); advance(1); }
-    if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); advance(-1); }
-  });
-
-  // phones: a button per section. Near ones run the film there; the far one
-  // (three away, past what the five slots can show) jumps straight to it.
-  var chipBox = document.getElementById("reel-chips");
-  if (chipBox) {
-    SECTIONS.forEach(function (sec, i) {
-      var c = document.createElement("button");
-      c.type = "button";
-      c.textContent = sec.tag;
-      c.setAttribute("aria-pressed", "false");
-      c.addEventListener("click", function () { goTo(i); });
-      chipBox.appendChild(c);
-    });
-  }
-  function goTo(i) {
-    if (animating) settle();
-    var d = mod(i - cur, N);
-    if (d > N / 2) d -= N;
-    if (!d) return;
-    if (Math.abs(d) <= MID) { advance(d); return; }
-    cur = i;
-    render();
-    centre(MID, true);
-    select(i, true);
-  }
-
-  // ---------- filters, thumbnails, lightbox, email ----------
-  document.querySelectorAll(".filters").forEach(function (bar) {
-    var target = document.getElementById(bar.getAttribute("data-filter-for"));
-    bar.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      var f = b.getAttribute("data-f");
-      target.querySelectorAll("[data-t]").forEach(function (item) {
-        var tags = (item.getAttribute("data-t") || "").split(" ");
-        item.hidden = !(f === "all" || tags.indexOf(f) > -1);
-      });
-    });
-  });
-
-  // ---- workflow count follows the cards actually on the page ----
-  (function () {
-    var fc = document.getElementById("flow-count");
-    if (!fc) return;
-    var n = document.querySelectorAll("#p-workflows .card").length;
-    fc.textContent = n + (n === 1 ? " workflow" : " workflows");
-  })();
-
-  // ---- the reel: built from assets/video/reel.txt ----
-  // A line like  == VFX ==  starts a reel (one tape label above the player).
-  // Under it, one block per clip:
-  //   [reel07]            the video file, assets/video/reel07.mp4
-  //   title:  bold title on the slate
-  //   about:  what it is and what you did. Several about: lines become paragraphs.
-  //   role:   your part in it
-  //   tools:  separated by commas
-  //   year:   when
-  //   name:   short title for the film strip (optional, the title is used if left out)
-  //   thumb:  a different thumbnail file (optional, reel07 uses thumb07 automatically)
-  //   select: yes   also puts the clip on the Selects reel, which always comes first
-  // Reels appear in file order, clips in the order listed under their reel.
-  var tapes = document.getElementById("reel-tapes");
-  var thumbs = document.getElementById("thumbs-reel");
-  var stripBox = document.getElementById("reel-strip");
-  var player = document.getElementById("reel-player");
-  var screenReel = document.getElementById("screen-reel");
-  var endCard = document.getElementById("reel-end");
-  var autoBox = document.getElementById("reel-auto");
-  var REELS = [], curReel = 0, curClip = 0;
-
-  function parseReel(text) {
-    var reels = [], reel = null, clip = null;
-    function ensureReel(name) {
-      reel = { name: name, clips: [] };
-      reels.push(reel);
-    }
-    text.split(/\r?\n/).forEach(function (line) {
-      var t = line.trim();
-      if (!t || t.charAt(0) === "#") return;
-      var head = t.match(/^=+\s*(.*?)\s*=+$/);
-      if (head) { ensureReel(head[1] || "Reel"); clip = null; return; }
-      var block = t.match(/^\[(.+)\]$/);
-      if (block) {
-        if (!reel) ensureReel("Reel");
-        clip = { video: block[1].trim(), title: "", about: [], role: "", tools: "", year: "", name: "", thumb: "",
-                 select: "", home: reel.name };
-        reel.clips.push(clip);
-        return;
-      }
-      if (!clip) return;
-      var c = t.indexOf(":");
-      if (c < 0) return;
-      var key = t.slice(0, c).trim().toLowerCase(), val = t.slice(c + 1).trim();
-      if (key === "note") key = "about";                    // the older field name still works
-      if (key === "about") { if (val) clip.about.push(val); }
-      else if (key in clip && key !== "video") clip[key] = val;
-    });
-    reels = reels.filter(function (r) { return r.clips.length; });
-    // Selects: the circled takes. Every clip marked select: yes, in file order,
-    // gathered onto one reel that goes first. Each clip stays on its home reel too.
-    var picks = [];
-    reels.forEach(function (r) {
-      r.clips.forEach(function (c) { if (/^(yes|y|true|1)$/i.test(c.select)) picks.push(c); });
-    });
-    if (picks.length) reels.unshift({ name: "Selects", clips: picks, selects: true });
-    return reels;
-  }
-  function isSelect(c) { return /^(yes|y|true|1)$/i.test(c.select); }
-
-  function clipFiles(it) {
-    var vid = it.video;
-    if (!/\.[a-z0-9]+$/i.test(vid)) vid += ".mp4";
-    var base = vid.replace(/\.[^.]+$/, "");
-    var th = it.thumb || (/^reel/i.test(base) ? base.replace(/^reel/i, "thumb") : base + "-thumb");
-    if (!/\.[a-z0-9]+$/i.test(th)) th += ".jpg";
-    return { video: "assets/video/" + vid, thumb: "assets/video/" + th };
-  }
-
-  function timecode(sec) {
-    if (!isFinite(sec) || sec <= 0) return "";
-    sec = Math.round(sec);
-    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-  }
-
-  function setText(id, text, rowId) {
-    document.getElementById(id).textContent = text || "";
-    if (rowId) document.getElementById(rowId).hidden = !text;
-  }
-
-  // the slate: everything written about the clip in the gate
-  function fillSlate() {
-    var reel = REELS[curReel], it = reel.clips[curClip];
-    setText("reel-title", it.title || it.name || it.video);
-    var about = document.getElementById("reel-about");
-    about.textContent = "";
-    it.about.forEach(function (para) {
-      var p = document.createElement("p"); p.textContent = para; about.appendChild(p);
-    });
-    setText("reel-pos", (curClip + 1) + " of " + reel.clips.length);
-    setText("reel-name", reel.selects ? "Selects, from " + it.home : reel.name);
-    setText("reel-year", it.year, "reel-year-row");
-    // with no year, Reel takes the empty box so the grid stays closed
-    document.querySelector(".slate-grid").classList.toggle("no-year", !it.year);
-    setText("reel-role", it.role, "reel-role-row");
-    setText("reel-tools", it.tools.split(",").map(function (x) { return x.trim(); })
-      .filter(Boolean).join(", "), "reel-tools-row");
-
-    var nextDd = document.getElementById("reel-next");
-    nextDd.textContent = "";
-    var nxt = reel.clips[curClip + 1];
-    if (nxt) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = nxt.title || nxt.name || nxt.video;
-      b.addEventListener("click", function () { cue(curClip + 1, true); });
-      nextDd.appendChild(b);
-    } else if (REELS[curReel + 1]) {
-      nextDd.append("End of this reel. ");
-      var r = document.createElement("button");
-      r.type = "button"; r.textContent = "Go to " + REELS[curReel + 1].name;
-      r.addEventListener("click", function () { openReel(curReel + 1, true); });
-      nextDd.appendChild(r);
-    } else {
-      nextDd.textContent = "Last clip on the last reel.";
-    }
-  }
-
-  // put one clip in the gate; play it if asked
-  function cue(i, play) {
-    var reel = REELS[curReel]; if (!reel || !reel.clips[i] || !player) return;
-    curClip = i;
-    var files = clipFiles(reel.clips[i]);
-    endCard.hidden = true;
-
-    thumbs.querySelectorAll(".frame-btn").forEach(function (x, n) {
-      if (n === i) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
-      x.querySelector(".run").style.width = "0";
-    });
-    var btn = thumbs.querySelectorAll(".frame-btn")[i];
-    if (btn) {
-      // keep the current frame in view on the strip without moving the page
-      var li = btn.parentElement;
-      var left = li.offsetLeft - 14, right = left + li.offsetWidth + 28;
-      if (left < stripBox.scrollLeft || right > stripBox.scrollLeft + stripBox.clientWidth) {
-        stripBox.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-      }
-    }
-
-    // clear any "missing file" label left by a previous clip
-    var miss = screenReel.querySelector(".missing");
-    if (miss) miss.remove();
-    player.style.display = "";
-
-    // the thumbnail doubles as the still frame, in whichever format loaded
-    var img = btn && btn.querySelector("img");
-    var poster = img && img.currentSrc && img.style.display !== "none" ? img.currentSrc : "";
-    player.pause();
-    if (poster) player.setAttribute("poster", poster); else player.removeAttribute("poster");
-    player.setAttribute("src", files.video);
-    player.load();
-    fillSlate();
-
-    if (play) {
-      player.dataset.wantPlay = "1";                        // survives the .webm fallback
-      var p = player.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-  }
-
-  // load a reel onto the strip
-  function openReel(r, play) {
-    if (!REELS[r]) return;
-    curReel = r;
-    tapes.querySelectorAll(".tape").forEach(function (t, n) {
-      t.setAttribute("aria-selected", String(n === r));
-      t.tabIndex = n === r ? 0 : -1;
-    });
-    thumbs.textContent = "";
-    REELS[r].clips.forEach(function (it, i) {
-      var files = clipFiles(it);
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "frame-btn";
-      b.setAttribute("aria-label", (it.title || it.name || it.video) + ", clip " + (i + 1));
-      var pic = document.createElement("span"); pic.className = "pic";
-      var img = document.createElement("img"); img.alt = "";
-      img.addEventListener("load", function () {
-        // hand the still to the player if this clip is cued and not yet playing
-        if (b.getAttribute("aria-current") === "true" && player.paused && !player.currentTime) {
-          player.setAttribute("poster", img.currentSrc || img.src);
-        }
-      });
-      img.src = files.thumb;
-      var run = document.createElement("span"); run.className = "run";
-      pic.appendChild(img); pic.appendChild(run);
-      var edge = document.createElement("span"); edge.className = "edge";
-      var num = document.createElement("span"); num.textContent = String(i + 1).padStart(2, "0");
-      if (isSelect(it) && !REELS[r].selects) { num.className = "circled"; num.title = "On the Selects reel"; }
-      var dur = document.createElement("span"); dur.className = "dur";
-      edge.appendChild(num); edge.appendChild(dur);
-      var ttl = document.createElement("span"); ttl.className = "ttl";
-      ttl.textContent = it.name || it.title || it.video;
-      b.appendChild(pic); b.appendChild(edge); b.appendChild(ttl);
-      b.addEventListener("click", function () { cue(i, true); });
-      li.appendChild(b); thumbs.appendChild(li);
-
-      // read the running time from the file itself
-      var probe = document.createElement("video");
-      probe.preload = "metadata"; probe.muted = true;
-      probe.addEventListener("loadedmetadata", function () {
-        dur.textContent = timecode(probe.duration);
-        probe.removeAttribute("src"); probe.load();
-      });
-      probe.addEventListener("error", function () {
-        // same fallback as the player: no .mp4, try the .webm
-        var ps = probe.getAttribute("src") || "";
-        if (/\.mp4$/i.test(ps)) probe.setAttribute("src", ps.replace(/\.mp4$/i, ".webm"));
-      });
-      probe.src = files.video;
-    });
-    stripBox.scrollLeft = 0;
-    cue(0, !!play);
-  }
-
-  function buildReel(text) {
-    REELS = parseReel(text);
-    tapes.textContent = "";
-    var total = 0;
-    var homeReels = REELS.filter(function (x) { return !x.selects; }).length;
-    REELS.forEach(function (reel, r) {
-      if (!reel.selects) total += reel.clips.length;
-      var t = document.createElement("button");
-      t.type = "button"; t.className = "tape"; t.setAttribute("role", "tab");
-      if (reel.selects) {
-        t.classList.add("selects");
-        var w = document.createElement("span"); w.className = "circled"; w.textContent = reel.name;
-        t.appendChild(w);
-      } else {
-        t.textContent = reel.name;
-      }
-      var n = document.createElement("span"); n.className = "n"; n.textContent = reel.clips.length;
-      t.appendChild(n);
-      t.addEventListener("click", function () { if (r !== curReel) openReel(r, false); });
-      tapes.appendChild(t);
-    });
-    // one tape is not a choice, so it is not shown
-    tapes.hidden = REELS.length < 2;
-    var count = document.getElementById("reel-count");
-    if (count) count.textContent = total + (total === 1 ? " clip" : " clips") +
-      (homeReels > 1 ? " on " + homeReels + " reels" : "");
-    if (REELS.length) openReel(0, false);
-  }
-
-  // arrow keys move between the tapes, as tabs should
-  if (tapes) tapes.addEventListener("keydown", function (e) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    var n = REELS.length; if (!n) return;
-    var r = (curReel + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
-    openReel(r, false);
-    tapes.querySelectorAll(".tape")[r].focus();
-  });
-
-  if (player) {
-    player.addEventListener("canplay", function () {
-      if (!player.dataset.wantPlay) return;
-      delete player.dataset.wantPlay;
-      if (player.paused) { var p = player.play(); if (p && p.catch) p.catch(function () {}); }
-    });
-    // the progress line along the bottom of the frame in the gate
-    player.addEventListener("timeupdate", function () {
-      var btn = thumbs.querySelectorAll(".frame-btn")[curClip];
-      if (btn && player.duration) btn.querySelector(".run").style.width = (100 * player.currentTime / player.duration) + "%";
-    });
-    // when a clip ends: the next one on this reel, or the end card
-    player.addEventListener("ended", function () {
-      var reel = REELS[curReel];
-      if (autoBox.checked && reel.clips[curClip + 1]) { cue(curClip + 1, true); return; }
-      if (reel.clips[curClip + 1]) return;                  // auto-advance is off: just stop
-      var nextReel = REELS[curReel + 1];
-      document.getElementById("reel-end-line").textContent = "End of the " + reel.name + " reel";
-      var nb = document.getElementById("reel-end-next");
-      nb.hidden = !nextReel;
-      if (nextReel) nb.textContent = "Play the " + nextReel.name + " reel";
-      endCard.hidden = false;
-      (nextReel ? nb : document.getElementById("reel-end-again")).focus({ preventScroll: true });
-    });
-  }
-  document.getElementById("reel-end-next").addEventListener("click", function () { openReel(curReel + 1, true); });
-  document.getElementById("reel-end-again").addEventListener("click", function () { cue(0, true); });
-  try { if (localStorage.getItem("reel-auto") === "0") autoBox.checked = false; } catch (e) {}
-  autoBox.addEventListener("change", function () {
-    try { localStorage.setItem("reel-auto", autoBox.checked ? "1" : "0"); } catch (e) {}
-  });
-
-  if (thumbs) readList("assets/video/reel.txt").then(buildReel);
-
-  // ---- contact sheet: every tile takes its image's real shape ----
-  // The r-* class only sets a starting shape (and r-2 still spans two columns).
-  // Once an image loads, its tile is given exactly as many 10px grid rows as the
-  // image needs at that width, so the whole picture shows with no crop.
-  var sheet = document.getElementById("sheet-images");
-  function fitTile(c) {
-    var m = c.querySelector("img, video");
-    if (!m || m.style.display === "none" || c.hidden) return;
-    var w = m.naturalWidth || m.videoWidth, hh = m.naturalHeight || m.videoHeight;
-    if (!w || !hh) return;
-    // very wide images (panoramas, scope frames) take two columns when there is room
-    var cols = getComputedStyle(sheet).gridTemplateColumns.split(" ").length;
-    c.style.gridColumn = (w / hh >= 2.2 && cols > 1) ? "span 2" : "";
-    var cs = getComputedStyle(sheet);
-    var row = parseFloat(cs.gridAutoRows) || 10, gap = parseFloat(cs.rowGap) || 0;
-    var h = c.getBoundingClientRect().width * hh / w;
-    c.style.gridRowEnd = "span " + Math.max(1, Math.round((h + gap) / (row + gap)));
-  }
-  function fitSheet() { if (sheet) sheet.querySelectorAll(".cell").forEach(fitTile); }
-
-  // ---- the category lists ----
-  // Each filter button reads one text file. To add a category later: add a button
-  // with a new data-f in the Images filters, and add one line here. The order here
-  // is the order tiles appear under All.
-  var CATEGORIES = [
-    { f: "key",      file: "assets/images/keyart.txt" },
-    { f: "still",    file: "assets/images/stills.txt" },
-    { f: "char",     file: "assets/images/characters.txt" },
-    { f: "env",      file: "assets/images/environments.txt" },
-    { f: "board",    file: "assets/images/storyboards.txt" },
-    { f: "anim",     file: "assets/images/animation.txt" }
-  ];
-  var VIDEO_EXT = /\.(mp4|webm)$/i;
-
-  // a filter button with nothing behind it is hidden, so empty categories never show
-  function hideEmptyFilters(barFor) {
-    var bar = document.querySelector('[data-filter-for="' + barFor + '"]');
-    var target = document.getElementById(barFor);
-    if (!bar || !target) return;
-    var used = {};
-    target.querySelectorAll("[data-t]").forEach(function (item) {
-      (item.getAttribute("data-t") || "").split(" ").forEach(function (t) { if (t) used[t] = 1; });
-    });
-    bar.querySelectorAll("button").forEach(function (b) {
-      var f = b.getAttribute("data-f");
-      b.hidden = f !== "all" && !used[f];
-    });
-    // if the pressed button just disappeared, fall back to All
-    var pressed = bar.querySelector('[aria-pressed="true"]');
-    if (pressed && pressed.hidden) bar.querySelector('[data-f="all"]').click();
-  }
-
-  function readList(url) {
-    if (!window.fetch) return Promise.resolve("");
-    return fetch(url, { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.text() : ""; })
-      .catch(function () { return ""; });
-  }
-
-  function buildSheet(texts) {
-    var order = [], byName = {};
-    texts.forEach(function (text, i) {
-      text.split(/\r?\n/).forEach(function (line) {
-        line = line.trim();
-        if (!line || line.charAt(0) === "#") return;
-        var bar = line.indexOf("|");
-        var name = (bar > -1 ? line.slice(0, bar) : line).trim();
-        var cap = bar > -1 ? line.slice(bar + 1).trim() : "";
-        if (!name) return;
-        if (!/\.[a-z0-9]+$/i.test(name)) name += ".jpg";      // extension optional
-        var key = name.replace(/\.[^.]+$/, "").toLowerCase();
-        if (!byName[key]) { byName[key] = { name: name, tags: [], cap: "" }; order.push(key); }
-        var item = byName[key];
-        if (item.tags.indexOf(CATEGORIES[i].f) === -1) item.tags.push(CATEGORIES[i].f);
-        if (cap && !item.cap) item.cap = cap;
-      });
-    });
-
-    sheet.textContent = "";
-    order.forEach(function (key) {
-      var item = byName[key];
-      var b = document.createElement("button");
-      b.className = "cell r-16";
-      b.setAttribute("data-t", item.tags.join(" "));
-      b.setAttribute("data-cap", item.cap);
-      if (VIDEO_EXT.test(item.name)) {
-        // a short loop: plays silently while it is on screen, like a moving still
-        var v = document.createElement("video");
-        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
-        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-        v.addEventListener("loadedmetadata", function () { fitTile(b); });
-        v.src = "assets/images/" + item.name;
-        b.appendChild(v);
-        b.classList.add("is-video");
-        if (loopWatch) loopWatch.observe(v);
-      } else {
-        var img = document.createElement("img");
-        img.alt = item.cap; img.loading = "lazy";
-        img.addEventListener("load", function () { fitTile(b); });
-        img.src = "assets/images/" + item.name;
-        b.appendChild(img);
-      }
-      if (item.cap) {
-        var c = document.createElement("span");
-        c.className = "cap"; c.textContent = item.cap;
-        b.appendChild(c);
-      }
-      sheet.appendChild(b);
-    });
-
-    var count = document.getElementById("images-count");
-    if (count) count.textContent = order.length + (order.length === 1 ? " piece" : " pieces");
-
-    hideEmptyFilters("sheet-images");
-    // re-apply whichever filter is pressed
-    var pressed = document.querySelector('[data-filter-for="sheet-images"] [aria-pressed="true"]');
-    if (pressed && pressed.getAttribute("data-f") !== "all") pressed.click();
-  }
-
-  // loops in the sheet only run while they are actually on screen
-  var loopWatch = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      var v = en.target;
-      if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else v.pause();
-    });
-  }, { threshold: 0.15 }) : null;
-
-  if (sheet) {
-    Promise.all(CATEGORIES.map(function (c) { return readList(c.file); })).then(buildSheet);
-    window.addEventListener("resize", fitSheet);
-    // tiles in a hidden panel or a filtered-out set have no width yet; refit when shown
-    document.addEventListener("click", function () { requestAnimationFrame(fitSheet); }, true);
-    if (window.ResizeObserver) new ResizeObserver(fitSheet).observe(sheet);
-  }
-
-  var lb = document.getElementById("lb"), lbFrame = document.getElementById("lb-frame"), lbCap = document.getElementById("lb-cap");
-  var lbPrev = document.getElementById("lb-prev"), lbNext = document.getElementById("lb-next");
-
-  // ---- storyboards: sequences built from assets/images/boards.txt ----
-  //   == Scene 26: The drive ==         starts a sequence
-  //   s26-01.jpg | 26.1 | direction     one panel (files in assets/images/)
-  //   intro: ...                        the sentence above all the sequences
-  var boardsBox = document.getElementById("boards");
-  var BOARDS = [], boardAt = null;          // boardAt = [sequence, panel] open in the viewer
-
-  function buildBoards(text) {
-    var seq = null;
-    text.split(/\r?\n/).forEach(function (line) {
-      var t = line.trim();
-      if (!t || t.charAt(0) === "#") return;
-      var head = t.match(/^=+\s*(.*?)\s*=+$/);
-      if (head) { seq = { name: head[1], panels: [] }; BOARDS.push(seq); return; }
-      if (/^intro:/i.test(t)) { document.getElementById("boards-intro").textContent = t.slice(6).trim(); return; }
-      if (!seq) return;
-      var p = t.split("|").map(function (x) { return x.trim(); });
-      if (!p[0]) return;
-      seq.panels.push({ file: p[0], code: p[1] || "", dir: p.slice(2).join(" | ") });
-    });
-    BOARDS = BOARDS.filter(function (q) { return q.panels.length; });
-    BOARDS.forEach(function (q, qi) {
-      var sec = document.createElement("section"); sec.className = "seq";
-      var hd = document.createElement("div"); hd.className = "seq-head";
-      var h = document.createElement("h3"); h.textContent = q.name;
-      var c = document.createElement("span"); c.textContent = q.panels.length + (q.panels.length === 1 ? " shot" : " shots");
-      hd.appendChild(h); hd.appendChild(c);
-      var row = document.createElement("div"); row.className = "seq-row";
-      var ol = document.createElement("ol"); ol.className = "seq-panels";
-      q.panels.forEach(function (pn, pi) {
-        var li = document.createElement("li");
-        var b = document.createElement("button"); b.type = "button"; b.className = "board";
-        b.setAttribute("aria-label", "Shot " + pn.code + ": " + pn.dir);
-        var pic = document.createElement("span"); pic.className = "pic";
-        var img = document.createElement("img"); img.alt = ""; img.loading = "lazy";
-        img.src = "assets/images/" + pn.file;
-        pic.appendChild(img);
-        var code = document.createElement("span"); code.className = "code"; code.textContent = pn.code;
-        var dir = document.createElement("span"); dir.className = "dir"; dir.textContent = pn.dir;
-        b.appendChild(pic); b.appendChild(code); b.appendChild(dir);
-        b.addEventListener("click", function () { openBoard(qi, pi); });
-        li.appendChild(b); ol.appendChild(li);
-      });
-      row.appendChild(ol); sec.appendChild(hd); sec.appendChild(row);
-      boardsBox.appendChild(sec);
-    });
-    // the Storyboards button shows as long as there are sequences, even with no tiles
-    if (BOARDS.length) {
-      var bb = document.querySelector('[data-filter-for="sheet-images"] [data-f="board"]');
-      if (bb) bb.hidden = false;
-    }
-  }
-
-  function openBoard(qi, pi) {
-    var q = BOARDS[qi]; if (!q || !q.panels[pi]) return;
-    boardAt = [qi, pi];
-    var pn = q.panels[pi];
-    lbFrame.innerHTML = "";
-    var big = document.createElement("img");
-    big.className = "board-big"; big.alt = "";
-    big.src = "assets/images/" + pn.file;
-    lbFrame.appendChild(big);
-    lbCap.textContent = "";
-    var code = document.createElement("span"); code.className = "lb-code"; code.textContent = pn.code;
-    lbCap.appendChild(code); lbCap.append(pn.dir);
-    lbPrev.hidden = false; lbNext.hidden = false;
-    lb.classList.add("board-mode");
-    lbPrev.disabled = pi === 0; lbNext.disabled = pi === q.panels.length - 1;
-    if (!lb.open) lb.showModal();
-  }
-  lbPrev.addEventListener("click", function () { if (boardAt) openBoard(boardAt[0], boardAt[1] - 1); });
-  lbNext.addEventListener("click", function () { if (boardAt) openBoard(boardAt[0], boardAt[1] + 1); });
-  lb.addEventListener("keydown", function (e) {
-    if (!boardAt) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); openBoard(boardAt[0], boardAt[1] + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); openBoard(boardAt[0], boardAt[1] - 1); }
-  });
-
-  // picking Storyboards swaps the grid for the sequences
-  var imgBar = document.querySelector('[data-filter-for="sheet-images"]');
-  if (imgBar && boardsBox) imgBar.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    var boardView = b.getAttribute("data-f") === "board" && BOARDS.length > 0;
-    boardsBox.hidden = !boardView;
-    sheet.hidden = boardView;
-  });
-  if (boardsBox) readList("assets/images/boards.txt").then(buildBoards);
-  if (sheet) sheet.addEventListener("click", function (e) {
-    var c = e.target.closest(".cell"); if (!c) return;
-    var m = c.querySelector("img, video");
-    if (!m || m.style.display === "none") return;         // nothing to show yet
-    lbFrame.innerHTML = "";
-    var big;
-    if (m.tagName === "VIDEO") {
-      big = document.createElement("video");
-      big.src = m.currentSrc || m.src; big.controls = true; big.loop = true;
-      big.playsInline = true; big.autoplay = true;
-      big.muted = !soundOn;
-    } else {
-      big = document.createElement("img");
-      big.src = m.currentSrc || m.src; big.alt = "";
-    }
-    lbFrame.appendChild(big);
-    lbCap.textContent = c.getAttribute("data-cap") || "";
-    boardAt = null; lbPrev.hidden = true; lbNext.hidden = true;
-    lb.classList.remove("board-mode");
-    lb.showModal();
-  });
-  document.getElementById("lb-close").addEventListener("click", function () { lb.close(); });
-  lb.addEventListener("close", function () { lbFrame.innerHTML = ""; boardAt = null; });   // stops a playing loop
-  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
-
-  var slot = document.getElementById("email-slot");
-  if (slot) {
-    var user = "Dan.Oravasaari", domain = "gmail.com", a = document.createElement("a");
-    a.href = "mailto:" + user + "@" + domain; a.textContent = user + "@" + domain;
-    a.target = "_blank"; a.rel = "noopener noreferrer";
-    slot.textContent = ""; slot.appendChild(a);
-  }
-
-  // ---------- the sound of the mechanism ----------
-  // Synthesised, not sampled, so there is no audio file to load and nothing to host.
-  // One sprocket tick: a very short burst of filtered noise for the claw hitting the
-  // perforation, plus a small low thud for the weight of the mechanism behind it.
-  var audio = null, soundOn = true;
-  try { soundOn = localStorage.getItem("projector-sound") !== "off"; } catch (e) {}
-
-  function ctx() {
-    if (!audio) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      audio = new AC();
-    }
-    if (audio.state === "suspended") audio.resume();
-    return audio;
-  }
-
-  // a short noise buffer, made once and reused
-  var noiseBuf = null;
-  function noise(c) {
-    if (noiseBuf) return noiseBuf;
-    var len = Math.floor(c.sampleRate * 0.03);
-    noiseBuf = c.createBuffer(1, len, c.sampleRate);
-    var d = noiseBuf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    return noiseBuf;
-  }
-
-  var lastTick = 0;
-  function tick() {
-    if (!soundOn) return;
-    var c = ctx();
-    if (!c || c.state !== "running") return;
-    var t = c.currentTime;
-    var vary = 0.94 + Math.random() * 0.12;
-
-    // during a fast scroll the ticks come close together, so quiet them: the same
-    // level that reads as a nice click once is fatiguing twenty times in a row
-    var gap = t - lastTick;
-    lastTick = t;
-    var level = gap < 0.5 ? 0.6 + (gap / 0.5) * 0.4 : 1;
-
-    // A tick, not a hit. All of the sound lives in the first few milliseconds: a very
-    // short burst of high, narrow noise. No low end at all, because that is what was
-    // reading as a drum.
-    var src = c.createBufferSource();
-    src.buffer = noise(c);
-
-    var hp = c.createBiquadFilter();
-    hp.type = "highpass";
-    hp.frequency.value = 1800;           // strip the body out entirely
-
-    var bp = c.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 4200 * vary;    // where a small metal part sounds
-    bp.Q.value = 3.2;                    // narrow, so it reads as a tick not a hiss
-
-    var g = c.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.022 * level, t + 0.0012);  // near-instant attack
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.014);  // gone in 14ms
-
-    src.connect(hp).connect(bp).connect(g).connect(c.destination);
-    src.start(t);
-    src.stop(t + 0.03);
-  }
-
-  // ---------- the toggle governs the whole page, not just the ticks ----------
-  // Off means silent: the mechanism, any <video> or <audio> on the page, and any
-  // YouTube embed. On means the page makes no sound of its own beyond the ticks and
-  // leaves a clip's own volume alone. Anything added later is covered too, because
-  // media is muted as it starts playing rather than only at load.
-  function applyMute() {
-    document.querySelectorAll("video, audio").forEach(function (m) {
-      if (!soundOn) {
-        if (!m.muted) m.dataset.mutedByToggle = "1";   // remember it was the toggle
-        m.muted = true;
-      } else if (m.dataset.mutedByToggle) {
-        m.muted = false;
-        delete m.dataset.mutedByToggle;
-      }
-    });
-    // YouTube and Vimeo listen for commands over postMessage
-    document.querySelectorAll("iframe").forEach(function (f) {
-      var src = f.getAttribute("src") || "";
-      try {
-        if (/youtube(-nocookie)?\.com/.test(src)) {
-          f.contentWindow.postMessage(JSON.stringify({
-            event: "command", func: soundOn ? "unMute" : "mute", args: []
-          }), "*");
-        } else if (/player\.vimeo\.com/.test(src)) {
-          f.contentWindow.postMessage(JSON.stringify({
-            method: "setVolume", value: soundOn ? 1 : 0
-          }), "*");
-        }
-      } catch (e) {}
-    });
-  }
-
-  // catch media that starts after the fact, including anything added to the page later
-  document.addEventListener("play", function (e) {
-    if (!soundOn && e.target && "muted" in e.target) {
-      if (!e.target.muted) e.target.dataset.mutedByToggle = "1";
-      e.target.muted = true;
-    }
-  }, true);
-
-  // NOTE FOR WHEN REAL VIDEO GOES IN: a YouTube embed only answers postMessage if its
-  // URL carries enablejsapi=1, for example
-  //   https://www.youtube.com/embed/VIDEO_ID?enablejsapi=1
-  // This adds it for you if it is missing, so the toggle reaches the player.
-  (function enableApi() {
-    document.querySelectorAll("iframe[src*='youtube']").forEach(function (f) {
-      var src = f.getAttribute("src");
-      if (src && src.indexOf("enablejsapi=") === -1) {
-        f.setAttribute("src", src + (src.indexOf("?") > -1 ? "&" : "?") + "enablejsapi=1");
-      }
-    });
-  })();
-
-  var soundBtn = document.getElementById("sound-toggle");
-  var soundLabel = document.getElementById("sound-label");
-  function paintSound() {
-    soundBtn.setAttribute("aria-pressed", String(soundOn));
-    soundLabel.textContent = soundOn ? "Sound on" : "Sound off";
-    soundBtn.title = soundOn ? "Mute the page" : "Unmute the page";
-    applyMute();
-  }
-  soundBtn.addEventListener("click", function () {
-    soundOn = !soundOn;
-    try { localStorage.setItem("projector-sound", soundOn ? "on" : "off"); } catch (e) {}
-    paintSound();
-    if (soundOn) { ctx(); tick(); }
-  });
-  paintSound();
-
-  // browsers will not start audio until the visitor has interacted with the page
-  ["pointerdown", "keydown"].forEach(function (ev) {
-    window.addEventListener(ev, function once() {
-      ctx();
-      window.removeEventListener(ev, once);
-    }, { once: true });
-  });
-
-  // ---------- any format, whichever you happen to export ----------
-  // Filenames in this page end in .jpg, but the extension is only a first guess. If a
-  // file is not found the page retries the same name as .webp, then .png, then .jpeg,
-  // and uses whichever exists. So cell01.png and cell01.webp both work with no edit
-  // here. Use webp or jpg for photographic work and png for screenshots and graphs.
-  var FORMATS = ["jpg", "webp", "png", "jpeg"];
-
-  function nextFormat(url) {
-    var dot = url.lastIndexOf(".");
-    if (dot < 0) return null;
-    var base = url.slice(0, dot), ext = url.slice(dot + 1).toLowerCase();
-    var i = FORMATS.indexOf(ext);
-    if (i === -1 || i === FORMATS.length - 1) return null;
-    return base + "." + FORMATS[i + 1];
-  }
-
-  // ---------- a missing file names itself ----------
-  // Until a filename exists in the repo, its slot shows a labelled grey box saying
-  // which file it is waiting for. Nothing breaks, and you can see at a glance what
-  // is still to upload.
-  function label(el, name) {
-    if (el.querySelector(".missing")) return;
-    var tag = document.createElement("span");
-    tag.className = "missing";
-    tag.textContent = name;
-    el.appendChild(tag);
-  }
-  document.addEventListener("error", function (e) {
-    var t = e.target;
-    if (t.tagName === "IMG") {
-      var src = t.getAttribute("src") || "";
-      var alt = nextFormat(src);
-      if (alt) { t.setAttribute("src", alt); return; }      // try the next extension
-      t.style.display = "none";
-      label(t.parentElement, src.split("/").pop().replace(/\.[^.]+$/, ".jpg / .webp / .png"));
-    } else if (t.tagName === "VIDEO" || t.tagName === "SOURCE") {
-      var v = t.tagName === "SOURCE" ? t.parentElement : t;
-      var vsrc = v.getAttribute("src") || "";
-      if (/\.mp4$/i.test(vsrc)) { v.setAttribute("src", vsrc.replace(/\.mp4$/i, ".webm")); return; }
-      v.style.display = "none";
-      var vname = vsrc.split("/").pop().replace(/\.[^.]+$/, "");
-      var box = v.parentElement;
-      label(box, vname + ".mp4 / .webm");
-      // Missing and unplayable look the same to the browser, so ask the server
-      // whether the files exist. If one does, the file is there but this browser
-      // cannot decode it, which almost always means the wrong codec.
-      var base = vsrc.replace(/\.[^.]+$/, "");
-      [base + ".mp4", base + ".webm"].forEach(function (u) {
-        if (!window.fetch) return;
-        fetch(u, { method: "HEAD", cache: "no-store" }).then(function (r) {
-          if (!r.ok || v.getAttribute("src").replace(/\.[^.]+$/, "") !== base) return;
-          var m = box.querySelector(".missing");
-          if (m) m.textContent = u.split("/").pop() +
-            " is uploaded but this browser cannot play it. Re-export as H.264 MP4 (AAC audio).";
-        }).catch(function () {});
-      });
-    }
-  }, true);
-
-  // the film cells and the preview plate are CSS backgrounds, so probe them directly
-  probeBackground = function (el, url, name) {
-    var test = new Image();
-    test.onerror = function () {
-      var alt = nextFormat(url);
-      if (alt) { probeBackground(el, alt, name); return; }  // try the next extension
-      el.style.backgroundImage = "none";
-      label(el.parentElement || el, name.replace(/\.[^.]+$/, ".jpg / .webp / .png"));
-    };
-    test.onload = function () {
-      el.style.backgroundImage = "url(" + url + ")";        // adopt whichever worked
-      var old = (el.parentElement || el).querySelector(".missing");
-      if (old) old.remove();
-    };
-    test.src = url;
-  };
-
-  // ---------- outbound links leave in a new tab, never taking this page with them ----------
-  function externalise(root) {
-    (root || document).querySelectorAll("a[href]").forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.charAt(0) === "#" || href === "") return;      // in-page anchors stay put
-      if (a.hasAttribute("data-same-tab")) return;            // this site's own pages (method.html)
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener noreferrer");
-    });
-  }
-  externalise(document);
-
-  // ---------- start ----------
-  function start() {
-    var h = location.hash.replace("#", "");
-    var idx = 0;
-    SECTIONS.forEach(function (sec, i) { if (sec.id === "p-" + h) idx = i; });
-    cur = idx;
-    render();
-    centre(MID, true);
-    select(idx, false);
-  }
-  start();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { centre(MID, true); });
-  window.addEventListener("resize", function () { centre(MID, true); });
-})();
-</script>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark"><div class="in foot">
+  <span>Dan Oravasaari, Sacramento, CA</span>
+  <nav aria-label="Elsewhere"><a href="https://github.com/IsItDanOrAi">GitHub</a><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a></nav>
+</div></footer>
+
+<script src="assets/trail.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

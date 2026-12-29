@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  method.html (method-page-v2): the Method project page, linked from the
+  method.html (method-page-v3): the Method project page, linked from the
   Projects card on the main page.
 
   FILES THIS PAGE USES
@@ -167,14 +167,25 @@
     .arch .r3,.arch .r4{grid-template-columns:minmax(0,1fr)}
   }
 </style>
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#method" aria-current="page">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<nav class="trail" aria-label="Breakdowns">
+  <a class="back" href="index.html#method">Back to home</a>
+  <ul><li><a href="onset.html">On-Set Studio</a></li><li><a href="greenscreen.html">Green screen</a></li><li><a href="overload.html">Overload</a></li><li><a href="storyboards.html">Storyboards</a></li><li><a href="method.html" aria-current="page">Method</a></li><li><a href="duck.html">Duck, Duck</a></li></ul>
+</nav>
 <div class="wrap">
 
-  <header class="masthead">
-    <a class="name" href="/">Dan Oravasaari</a>
-    <a class="back" href="/#nodes">&larr; Back to Projects</a>
-  </header>
 
   <div class="title">
     <span class="roll">Projects &middot; Explorations &middot; 2026</span>
@@ -204,7 +215,7 @@
     <h2>From a photo to a performance</h2>
     <p class="intro">No hand-built 3D assets anywhere in between.</p>
     <ol class="steps">
-      <li><h3>Make a character</h3><p>Drop in a photo and give it a name. The server builds a photoreal Gaussian splat head, rigs it onto an animated face, picks skin and eye colours, keeps or grows the hair, and writes the character file.</p></li>
+      <li><h3>Make a character</h3><p>Drop in a photo and give it a name. The server builds a photoreal Gaussian splat head, rigs it onto an animated face, picks skin and eye colors, keeps or grows the hair, and writes the character file.</p></li>
       <li><h3>Give it a life</h3><p>The local language model drafts a long-form personality from one line or a pasted bio: a short core, sections like History and Wants and fears, and memories in the character's own words.</p></li>
       <li><h3>Give it a voice</h3><p>Any short reference clip becomes the character's voice. Two speech engines, switchable live.</p></li>
       <li><h3>Talk to it</h3><p>Speak or type. It answers in its own voice within a few seconds, with lip sync, blinks, glances, breathing, and an emotion that shows in its face, head and voice.</p></li>
@@ -247,7 +258,7 @@
           <li><b>Listening.</b> Silero voice detection finds where speech starts and ends, and merges a pause of under 2 s into one turn.</li>
           <li><b>Thinking.</b> A local Qwen 27B streams the reply, preloaded so the first word arrives in about a second.</li>
           <li><b>Two prompt layers.</b> A performer contract sets how to act; the character's own sheet sets who it is, including its limits.</li>
-          <li><b>Persona pyramid.</b> A 350-token core always in mind, eight summarised sections, and memories in its own words, recalled by what was just said.</li>
+          <li><b>Persona pyramid.</b> A 350-token core always in mind, eight summarized sections, and memories in its own words, recalled by what was just said.</li>
         </ul>
       </div>
       <div class="sys">
@@ -272,7 +283,7 @@
         <h3>Direction</h3>
         <ul>
           <li><b>Spoken notes.</b> Mixed into normal talk, no mode button and no extra model call: expressions with intensity, gaze, posture, hold, relax.</li>
-          <li><b>No false triggers.</b> 45 command phrasings recognised, 0 of 25 ordinary sentences ("Stop the car", "I can't stand it") mistaken for one.</li>
+          <li><b>No false triggers.</b> 45 command phrasings recognized, 0 of 25 ordinary sentences ("Stop the car", "I can't stand it") mistaken for one.</li>
           <li><b>Retakes.</b> "Again" re-voices the last line with the new note. Every cue, line and take is logged.</li>
         </ul>
       </div>
@@ -317,7 +328,7 @@
     <table class="problems">
       <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td data-h="Problem">Speech recognition took 2.7 s for 1.5 s of speech</td><td data-h="Cause">A model download failed on Windows and was mislabelled as a CUDA error, so it ran on the CPU</td><td data-h="Fix">Download plain files instead: 245 ms on the GPU</td></tr>
+        <tr><td data-h="Problem">Speech recognition took 2.7 s for 1.5 s of speech</td><td data-h="Cause">A model download failed on Windows and was mislabeled as a CUDA error, so it ran on the CPU</td><td data-h="Fix">Download plain files instead: 245 ms on the GPU</td></tr>
         <tr><td data-h="Problem">The lips never closed on p, b and m</td><td data-h="Cause">Loudness can't tell a closed mouth from a pause</td><td data-h="Fix">Align the words, look up their sounds, map them to 18 mouth shapes</td></tr>
         <tr><td data-h="Problem">A 30 degree neck turn only reached 19.5</td><td data-h="Cause">The body file nested duplicate bone trees, and the skin followed the wrong copy</td><td data-h="Fix">Rebind every mesh to the root-most bones; the turns land exactly</td></tr>
         <tr><td data-h="Problem">Hair looked like it was in front of a fan</td><td data-h="Cause">Strands touching the body kept most of their sliding speed</td><td data-h="Fix">Contact friction, bend limits and a speed cap: stray segments from 10.4 to 0.3</td></tr>
@@ -359,8 +370,8 @@
   <section>
     <div class="note"><b>About the demo.</b> Kratos was chosen as a test because he is instantly recognisable in face, voice and personality, which makes it easy to judge how close the result gets. Kratos is a character of Sony Interactive Entertainment. This is a personal fan test, not affiliated with or endorsed by Sony, and nothing from it is distributed.</div>
     <div class="btn-row">
-      <a class="btn" href="/#nodes">Back to Projects</a>
-      <a class="btn ghost" href="/#contact">Get in touch</a>
+      <a class="btn" href="index.html#projects">All projects</a>
+      <a class="btn ghost" href="index.html#contact">Get in touch</a>
     </div>
   </section>
 
@@ -372,7 +383,7 @@
 
 <script>
 (function () {
-  var PAGE_VERSION = "method-page-v2";
+  var PAGE_VERSION = "method-page-v3";
   try { console.log("%c" + PAGE_VERSION, "color:#4C93D6;font-weight:bold"); } catch (e) {}
 
   // a missing trailer shows a labelled box naming the file it wanted
@@ -391,5 +402,6 @@
   }
 })();
 </script>
+<script src="assets/trail.js"></script>
 </body>
 </html>

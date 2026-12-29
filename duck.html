@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duck, Duck, Dan Oravasaari</title>
+<meta name="description" content="Duck, Duck, Goose played completely straight as a 1990s crime thriller. How a 36 second trailer was built from three generated clips and one badly altered nametag.">
+<meta property="og:title" content="Duck, Duck, Dan Oravasaari">
+<meta property="og:description" content="Duck, Duck, Goose played completely straight as a 1990s crime thriller. How a 36 second trailer was built from three generated clips and one badly altered nametag.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/og.jpg">
+<meta property="og:url" content="https://isitdanorai.github.io/duck.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/breakdown.css">
+<style>
+.open.bulb{max-width:none;padding-inline:var(--pad)}
+.tagline{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px var(--gap);align-items:center}
+.nametag{justify-self:center;width:min(100%,420px);padding:26px 24px 34px;background:#fff;color:#000;text-align:center;transform:rotate(4deg);box-shadow:0 14px 34px rgb(0 0 0/.35)}
+.nametag s{display:block;position:relative;font-weight:750;font-size:clamp(34px,4.6vw,68px);line-height:1.1;text-decoration:none}
+.nametag s::after{content:"";position:absolute;left:4%;right:4%;top:46%;height:.2em;background:#000;transform:rotate(-4deg)}
+.nametag b{display:block;font:400 clamp(52px,7vw,104px)/1 Marker,cursive;transform:rotate(-3deg)}
+@media(max-width:860px){.tagline{grid-template-columns:minmax(0,1fr)}.nametag{width:240px;margin-block:8px 18px}}
+</style>
+</head>
+<body class="dark">
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#duck" aria-current="page">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<nav class="trail" aria-label="Breakdowns">
+  <a class="back" href="index.html#duck">Back to home</a>
+  <ul><li><a href="onset.html">On-Set Studio</a></li><li><a href="greenscreen.html">Green screen</a></li><li><a href="overload.html">Overload</a></li><li><a href="storyboards.html">Storyboards</a></li><li><a href="method.html">Method</a></li><li><a href="duck.html" aria-current="page">Duck, Duck</a></li></ul>
+</nav>
+<main>
+<header class="bulb open" style="--at:78%">
+  <div class="tagline">
+    <h1>Duck, Duck</h1>
+    <div class="nametag" role="img" aria-label="A nametag. The printed word GOOSE is crossed out and DUCK is written underneath in marker."><s>GOOSE</s><b>DUCK</b></div>
+  </div>
+  <div class="open-row">
+    <p class="lead">The playground game, played completely straight as a 1990s crime thriller. A hooded figure walks behind a circle of chairs. Everyone sitting in them is a duck. One of them is lying.</p>
+    <dl class="facts">
+      <div><dt>My part</dt><dd>Concept, generation and edit notes</dd></div>
+      <div><dt>Length</dt><dd>36 seconds, from three generated clips</dd></div>
+      <div><dt>Made with</dt><dd>Seedance 2.5. Prompts, cut and soundtrack worked out with Claude, an AI from Anthropic.</dd></div>
+    </dl>
+  </div>
+</header>
+<section class="in film-block">
+  <video src="assets/video/reel13.mp4" poster="assets/work/duck-goose.jpg" controls playsinline preload="metadata" aria-label="Duck, Duck trailer"></video>
+</section>
+<section class="light"><div class="in say-only two">
+  <div>
+    <h2>One prop tells the whole joke</h2>
+    <p>An early version had a detective, then a goose in a mask. A mask needs explaining. A nametag with GOOSE crossed out and DUCK written underneath tells you everything in a second, and the detective wasn't needed anymore.</p>
+    <p>So the nametag got its own close-up, and its own line in the prompt.</p>
+  </div>
+  <div class="script"><p>Close-up of the white paper nametag on his suit jacket. The printed word "GOOSE" is crossed out with thick black marker. Handwritten below it in shaky marker is the word "DUCK". His chest rises and falls with fast, panicked breathing.</p><p>Played completely seriously, no cartoon styling.</p></div>
+</div></section>
+<section><div class="in say-only two">
+  <div>
+    <h2>The model forgot who the goose was</h2>
+    <p>The first cut had a hole in it: you never saw the goose sitting with the ducks. The clip made to fill it came back with a different goose, in a different suit, with a different nametag.</p>
+    <p>The ducks turning to stare were too good to lose. So that part stayed, and the original goose was composited into the room with his own suit and tag, then the color was graded to match.</p>
+  </div>
+  <figure style="width:100%"><img src="assets/work/duck-goose.jpg" alt="The goose sits among staring ducks with a hooded figure standing behind him" loading="lazy" style="width:100%"><figcaption class="small" style="padding-top:12px">The finished shot: the original goose, suit and tag, placed in the room with the ducks.</figcaption></figure>
+</div></section>
+<section class="light"><div class="in say-only two">
+  <div>
+    <h2>The scare got better when it got shorter</h2>
+    <p>The hooded figure used to fade in behind the goose, which gave you time to get ready for him. In the final cut he's already standing there when the shot opens.</p>
+  </div>
+  <div>
+    <h2>And nobody says the word</h2>
+    <p>The trailer ends on DUCK. DUCK. Then an empty third line. You finish it yourself, which is why it's funny.</p>
+  </div>
+</div></section>
+</main>
+<section class="next page"><div class="in"><h2>Next: that green screen shot, step by step</h2><div class="btns"><a class="btn full" href="greenscreen.html">Green screen to final</a><a class="btn" href="reel.html">Watch the reel</a></div></div></section>
+<footer class="dark"><div class="in foot">
+  <span>Dan Oravasaari, Sacramento, CA</span>
+  <nav aria-label="Elsewhere"><a href="index.html#contact">Contact</a><a href="Dan_Oravasaari_Resume.pdf">Resume</a><a href="https://github.com/IsItDanOrAi">GitHub</a><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a></nav>
+</div></footer>
+<script src="assets/trail.js"></script>
+<script src="assets/site.js"></script>
+</body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green screen to final, Dan Oravasaari</title>
+<meta name="description" content="A green screen plate taken to a finished, relit shot on one home PC: solved camera, rebuilt set, and stand-in bodies that cast the shadows the plate never had.">
+<meta property="og:title" content="Green screen to final, Dan Oravasaari">
+<meta property="og:description" content="A green screen plate taken to a finished, relit shot on one home PC: solved camera, rebuilt set, and stand-in bodies that cast the shadows the plate never had.">
+<meta property="og:image" content="https://isitdanorai.github.io/assets/video/thumb07.jpg">
+<meta property="og:url" content="https://isitdanorai.github.io/greenscreen.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/breakdown.css">
+</head>
+<body class="dark">
+<nav class="nav" aria-label="Site">
+  <a class="me" href="index.html">Dan Oravasaari</a>
+  <ul>
+    <li><a href="index.html#breakdowns" aria-current="page">Breakdowns</a></li>
+    <li><a href="reel.html">Reel</a></li>
+    <li><a href="images.html">Images</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<nav class="trail" aria-label="Breakdowns">
+  <a class="back" href="index.html#breakdowns">Back to home</a>
+  <ul><li><a href="onset.html">On-Set Studio</a></li><li><a href="greenscreen.html" aria-current="page">Green screen</a></li><li><a href="overload.html">Overload</a></li><li><a href="storyboards.html">Storyboards</a></li><li><a href="method.html">Method</a></li><li><a href="duck.html">Duck, Duck</a></li></ul>
+</nav>
+<main>
+<header class="in open">
+  <h1>Green screen to final</h1>
+  <div class="open-row">
+    <p class="lead">Two actors on a green stage, finished as a shot in a warehouse that was never there. The light and shadows come from the rebuilt scene, so they land where a real sun would put them.</p>
+    <dl class="facts">
+      <div><dt>My part</dt><dd>Compositing, lighting and pipeline</dd></div>
+      <div><dt>Made on</dt><dd>One home PC, everything local, in ComfyUI</dd></div>
+      <div><dt>Stage</dt><dd>Work in progress. The pipeline is still in development.</dd></div>
+    </dl>
+  </div>
+</header>
+<div class="wipe full-wipe" data-from="42" data-l="As filmed" data-r="Finished" data-hover data-sweep>
+  <img src="assets/home/plate.jpg" alt="The green screen plate" style="object-position:33% 50%">
+  <img class="b" src="assets/home/final.jpg" alt="The finished composite" style="object-position:33% 50%">
+</div>
+<section class="in film-block">
+  <video src="assets/video/reel07.mp4" poster="assets/greenscreen/light.jpg" controls playsinline preload="metadata" aria-label="Green screen breakdown video"></video>
+  <p>The whole breakdown in 41 seconds, no sound. Each step is below.</p>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/solve.mp4" poster="assets/greenscreen/solve.jpg" muted loop playsinline preload="none" aria-label="Find the camera"></video>
+  <div class="say"><h2>Find the camera</h2><p>COLMAP and GLOMAP work out where the real camera was from the tracking markers. Everything after this sits in that same camera, so it moves with the plate.</p><p class="with">COLMAP, GLOMAP</p></div>
+</section>
+<section class="step">
+  <video data-loop src="assets/greenscreen/set.mp4" poster="assets/greenscreen/set.jpg" muted loop playsinline preload="none" aria-label="Build the set and give it a sun"></video>
+  <div class="say"><h2>Build the set and give it a sun</h2><p>The set goes up in On-Set Studio, on the solved camera. A sun goes in, and its shadows fall across the walls, shown here in blue.</p><p class="with">On-Set Studio, my own tool</p></div>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/bodies.mp4" poster="assets/greenscreen/bodies.jpg" muted loop playsinline preload="none" aria-label="Give each actor a stand-in"></video>
+  <div class="say"><h2>Give each actor a stand-in</h2><p>A 3D body follows each actor through the shot. It never appears in the final frame. It's there so the light has a real shape to hit.</p><p class="with">SAM 3D Body, On-Set Studio</p></div>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/light.mp4" poster="assets/greenscreen/light.jpg" muted loop playsinline preload="none" aria-label="Light the bodies"></video>
+  <div class="say"><h2>Light the bodies</h2><p>The colors say which way every surface faces. From that, the sun knows which side of each actor to touch.</p><p class="with">Sapiens2, On-Set Studio</p></div>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/shadows.mp4" poster="assets/greenscreen/shadows.jpg" muted loop playsinline preload="none" aria-label="Let the shadows fall both ways"></video>
+  <div class="say"><h2>Let the shadows fall both ways</h2><p>The actors throw shadows onto the set, and the set throws its own back onto them. None of that light is in the plate.</p><p class="with">On-Set Studio</p></div>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/room.mp4" poster="assets/greenscreen/room.jpg" muted loop playsinline preload="none" aria-label="Lock the room behind them"></video>
+  <div class="say"><h2>Lock the room behind them</h2><p>The clean plate is projected back through the solved camera with its own depth, so the room holds still in the shot's real perspective.</p><p class="with">MoGe-2</p></div>
+</section>
+<section class="step r">
+  <video data-loop src="assets/greenscreen/comp.mp4" poster="assets/greenscreen/comp.jpg" muted loop playsinline preload="none" aria-label="Put the actors in"></video>
+  <div class="say"><h2>Put the actors in</h2><p>The key goes over the locked room with color match, light wrap and the stand-ins' shadows.</p><p class="with">CorridorKey 2.0, ComfyUI</p></div>
+</section>
+<section class="step">
+  <video data-loop src="assets/greenscreen/clean.mp4" poster="assets/greenscreen/clean.jpg" muted loop playsinline preload="none" aria-label="Keep a clean plate"></video>
+  <div class="say"><h2>Keep a clean plate</h2><p>The same room with nobody in it. The actors are removed, and every original pixel outside them is kept.</p><p class="with">Qwen Image 2.1</p></div>
+</section>
+</main>
+<section class="next page"><div class="in"><h2>Next: Overload, a hallway, rain and lightning</h2><div class="btns"><a class="btn full" href="overload.html">See Overload</a><a class="btn" href="reel.html#reel-vfx">More VFX on the reel</a></div></div></section>
+<footer class="dark"><div class="in foot">
+  <span>Dan Oravasaari, Sacramento, CA</span>
+  <nav aria-label="Elsewhere"><a href="index.html#contact">Contact</a><a href="Dan_Oravasaari_Resume.pdf">Resume</a><a href="https://github.com/IsItDanOrAi">GitHub</a><a href="https://www.linkedin.com/in/danoravasaari/">LinkedIn</a><a href="https://www.youtube.com/playlist?list=PLfkn2Vz49m9syTGv1UATVTBihNnzCE9pE">YouTube</a></nav>
+</div></footer>
+<script src="assets/trail.js"></script>
+<script src="assets/site.js"></script>
+</body></html>
