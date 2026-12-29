@@ -9,8 +9,8 @@
 # category and still shows once under All.
 # Add your images BELOW this line, one per line, with NO # in front.
 
-image05.png
-image02.png
-image03.png
-image04.png
-image12.png | Marketing photo: product replaced, relit, and text restored
+image05
+image02
+image03
+image04
+image12 | Marketing photo: product replaced, relit, and text restored

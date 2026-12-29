@@ -9,7 +9,7 @@
 # category and still shows once under All.
 # Add your images BELOW this line, one per line, with NO # in front.
 
-image01.png
-image10.png
-image06.png
-image08.png
+image01
+image10
+image06
+image08
