@@ -191,10 +191,10 @@ select: yes
 
 [reel02]
 title: MyPrecious
-about: A CG character experiment.
+about: An AI character experiment: a hungry creature at a donut counter, all in the face and eyes.
 role:
-tools:
-year:
+tools: MiniMax H3
+year: 2026
 select: yes
 
 [reel04]
