@@ -79,7 +79,7 @@ body{background:#000;color:#fff}
     Site.lines(t).forEach(function (s) {
       var m;
       if ((m = s.match(/^==\s*(.+?)\s*==$/))) { reels.push(cur = { name: m[1], clips: [] }); return; }
-      if ((m = s.match(/^\[(\w+)\]$/)) && cur) { cur.clips.push(c = { id: m[1], about: [] }); return; }
+      if ((m = s.match(/^\[([\w-]+)\]$/)) && cur) { cur.clips.push(c = { id: m[1], about: [] }); return; }
       if ((m = s.match(/^(\w+):\s*(.*)$/)) && c && m[2]) { if (m[1] === "about") c.about.push(m[2]); else c[m[1]] = m[2]; }
     });
     reels.forEach(function (r) { r.clips = r.clips.filter(function (c) { return !c.needs || SHOW_PLACEHOLDERS || c.filled; }); });
@@ -108,7 +108,7 @@ body{background:#000;color:#fff}
   }
   function screen(c, play) {
     if (video) video.pause();
-    var v = video = el("video", { controls: true, playsInline: true, preload: "metadata" }), src = "assets/video/" + c.id + ".mp4", base = "assets/video/" + (c.thumb || c.id.replace("reel", "thumb"));
+    var v = video = el("video", { controls: true, playsInline: true, preload: "metadata" }), src = "assets/video/" + c.id + ".mp4", base = "assets/video/" + (c.thumb || c.id.replace("reel", "thumb")).replace(/\.\w+$/, "");
     v.setAttribute("aria-label", c.title);
     v.onended = function () { if ($("auto").checked && clip + 1 < reels[reel].clips.length) pick(reel, clip + 1, true); };
     /* jpg or png still, whichever exists */
