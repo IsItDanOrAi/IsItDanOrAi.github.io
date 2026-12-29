@@ -1,0 +1,91 @@
+/* site.css: everything shared by Home, Reel, Images and the new breakdown pages.
+   The look is a movie theater: a black room, a white screen, type like an opening
+   title. The interface has no color of its own, so the only color comes from the work. */
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:swap}
+:root{
+  --black:#000;--silver:#d3d7da;--white:#fff;--dim:#b3babe;--line:#3b4145;--focus:#8fb4ff;
+  --pad:clamp(16px,4vw,64px);--gap:clamp(20px,3vw,48px);--band:clamp(72px,9.4vw,148px);
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:54px;-webkit-text-size-adjust:100%;background:#000}
+body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.6 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+h1,h2{font-weight:320;font-stretch:125%;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(31px,4.5vw,68px)}
+h3{font-size:clamp(21px,1.9vw,28px);font-weight:480;font-stretch:118%;line-height:1.2;letter-spacing:-.01em}
+p{max-width:62ch;text-wrap:pretty}
+b{font-weight:650}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.in{padding-inline:var(--pad);max-width:1640px;margin-inline:auto}
+.band{padding-block:var(--band)}
+.dark{background:var(--black);color:var(--white)}
+.light{background:var(--silver);color:#000}
+.page{background:var(--white);color:#000}
+:is(.light,.page) :focus-visible{outline-color:#1f55c9}
+.lead{font-size:clamp(18px,1.5vw,22px);line-height:1.55}
+.small{font-size:15px;line-height:1.55}
+.quiet{color:var(--dim)}
+
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid currentColor;background:none;color:inherit;font-weight:550;font-size:16px;line-height:1.1;text-decoration:none;transition:background .15s,color .15s}
+.btn.full{background:#fff;border-color:#fff;color:#000}
+.btn:hover{background:#fff;border-color:#fff;color:#000}
+.btn.full:hover{background:#000;color:#fff}
+:is(.light,.page) .btn.full{background:#000;border-color:#000;color:#fff}
+:is(.light,.page) .btn:hover{background:#000;border-color:#000;color:#fff}
+:is(.light,.page) .btn.full:hover{background:#fff;color:#000}
+
+/* ---------- the wipe: two matched frames, one on top of the other ---------- */
+.wipe{--x:50%;--k:3.2%;position:relative;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.wipe img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wipe .b{position:absolute;inset:0;clip-path:polygon(calc(var(--x) + var(--k)) 0,100% 0,100% 100%,calc(var(--x) - var(--k)) 100%)}
+.wipe .bar{position:absolute;inset:0;background:#fff;pointer-events:none;clip-path:polygon(calc(var(--x) + var(--k) - 1px) 0,calc(var(--x) + var(--k) + 1px) 0,calc(var(--x) - var(--k) + 1px) 100%,calc(var(--x) - var(--k) - 1px) 100%)}
+.wipe .tag{position:absolute;bottom:14px;padding:6px 10px;background:#000;color:#fff;font-size:14px;font-weight:550;line-height:1;pointer-events:none}
+.wipe .tag.l{left:14px}.wipe .tag.r{right:14px}
+.wipe .grip{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;pointer-events:none}
+.wipe .grip::before,.wipe .grip::after{content:"";position:absolute;top:15px;border:7px solid transparent}
+.wipe .grip::before{left:3px;border-right-color:#000}.wipe .grip::after{right:3px;border-left-color:#000}
+.wipe input{position:absolute;left:0;bottom:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
+.wipe:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+
+/* ---------- a shot that is still to be made: a frame of countdown leader with a note ---------- */
+.slot{--g:#0b0d0e55;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:5px;width:100%;aspect-ratio:var(--ar,16/9);padding:clamp(14px,1.8vw,26px);color:#000;overflow:hidden;
+  background:radial-gradient(circle closest-side at center,transparent 69.2%,var(--g) 69.8% 71%,transparent 71.6% 82.2%,var(--g) 82.8% 84%,transparent 84.6%),linear-gradient(var(--g),var(--g)) center/100% 1px no-repeat,linear-gradient(var(--g),var(--g)) center/1px 100% no-repeat,radial-gradient(circle at center,#c3c8cb,#8f9599)}
+.slot>*{position:relative;padding:2px 8px;margin-left:-8px;background:#c3c8cb}
+.slot b{font-size:clamp(17px,1.5vw,22px);font-weight:600;font-stretch:110%;line-height:1.2}
+.slot span{max-width:46ch;font-size:15px;line-height:1.4}
+.slot code{font:14px/1.4 "Courier Prime",monospace;overflow-wrap:anywhere}
+.filled{width:100%;aspect-ratio:var(--ar,16/9);object-fit:cover;background:#000}
+video.filled{object-fit:contain}
+
+/* row of choices at the top of Reel and Images */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px}
+.tabs button{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--dim);font-weight:480;font-size:17px}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.tabs button:hover{color:#fff}
+.tabs button:is([aria-selected=true],[aria-pressed=true]){color:#fff}
+.tabs button:is([aria-selected=true],[aria-pressed=true])::after{transform:none}
+
+/* Duck, Duck: a black room with one bulb hanging in it */
+.bulb{position:relative;isolation:isolate;background:#000;overflow:hidden}
+.bulb::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(52% 88% at var(--at,68%) -6%,#c2ab70 0,#77683d 22%,#332c1a 48%,transparent 76%)}
+
+/* ---------- lightbox ---------- */
+.lb{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lb img,.lb video{width:100%;height:100%;object-fit:contain}
+.lb div{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px var(--pad) max(12px,env(safe-area-inset-bottom))}
+.lb p{font:16px/1.4 "Courier Prime",monospace;flex:1 1 280px}
+.lb .btn{min-height:44px;padding:0 16px}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:28px;font-size:15px;color:var(--dim)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

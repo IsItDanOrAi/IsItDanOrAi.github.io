@@ -1,0 +1,45 @@
+/* breakdown.css: the breakdown pages built with site.css (green screen, storyboards, Duck, Duck) */
+body{background:#000;color:#fff}
+.open{display:grid;gap:22px;padding-block:clamp(28px,4vw,60px)}
+.open h1{font-size:clamp(40px,7.4vw,124px);font-weight:300;letter-spacing:-.035em;line-height:1}
+.open-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(32px,6vw,110px);align-items:start}
+.facts{display:grid;gap:10px;font-size:16px;line-height:1.45}
+.facts div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
+.facts dt{font-weight:550}
+.full-wipe{aspect-ratio:2048/940;max-height:86vh;width:100%}
+.film-block{padding-block:var(--band)}
+.film-block video,.film-block .slot{width:100%;max-height:86vh}
+.film-block p{margin-top:14px}
+/* one step fills the width, words over the quiet side of the picture */
+.step{position:relative;background:#000}
+.step video,.step>img{width:100%;aspect-ratio:2048/940;object-fit:cover}
+.step .say{position:absolute;inset:0 auto 0 0;display:grid;align-content:center;gap:14px;width:min(46%,680px);padding:24px clamp(40px,8vw,140px) 24px var(--pad);background:linear-gradient(90deg,rgb(0 0 0/.94) 55%,rgb(0 0 0/0))}
+.step.r .say{inset:0 0 0 auto;padding:24px var(--pad) 24px clamp(40px,8vw,140px);background:linear-gradient(270deg,rgb(0 0 0/.94) 55%,rgb(0 0 0/0))}
+.step h2{font-size:clamp(28px,3.1vw,48px)}
+.step p{font-size:17px;line-height:1.5}
+.step .with{font-size:15px;color:var(--dim)}
+.say-only{padding-block:var(--band)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px clamp(32px,6vw,110px);align-items:start}
+.two>div{display:grid;gap:16px;justify-items:start}
+.two h2{font-size:clamp(30px,4vw,60px)}
+.script{margin:0;padding:clamp(18px,2.4vw,36px);background:#fff;color:#000;font:clamp(15px,1.25vw,18px)/1.55 "Courier Prime",monospace;white-space:pre-wrap}
+.script p{max-width:none}.script p+p{margin-top:1em}
+.next .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:clamp(36px,5vw,72px)}
+.next h2{font-size:clamp(28px,3.6vw,54px)}
+@media(max-width:860px){
+  .open-row,.two{grid-template-columns:minmax(0,1fr)}
+  .full-wipe{aspect-ratio:1.25;max-height:none}
+  .step .say,.step.r .say{position:static;width:auto;padding:22px var(--pad) 52px;background:none}
+  .step video,.step>img{aspect-ratio:1.7}
+}
+/* a beat: one clip and the problem it solves, side by side */
+.beats{display:grid;gap:clamp(44px,5.4vw,92px);padding-block:var(--band)}
+.beat{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px clamp(24px,3.4vw,56px);align-items:center}
+.beat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.beat:nth-child(even) video{order:2}
+.beat video{width:100%;height:auto;background:#000}
+.beat div{display:grid;gap:12px}
+.beat h2{font-size:clamp(26px,2.5vw,40px)}
+.beat p{font-size:17px;line-height:1.55}
+.credits p{font-size:16px;color:var(--dim);max-width:80ch}.credits p+p{margin-top:12px}
+@media(max-width:860px){.beat,.beat:nth-child(even){grid-template-columns:minmax(0,1fr)}.beat:nth-child(even) video{order:0}}
